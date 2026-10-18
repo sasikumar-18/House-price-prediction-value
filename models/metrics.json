@@ -1,0 +1,59 @@
+{
+  "model_name": "Ridge Regression (L2 Regularized)",
+  "model_version": "1.0.0",
+  "trained_at": "2026-10-18T16:40:09.969710",
+  "framework": "Scikit-Learn",
+  "selection_rationale": "Ridge Regression achieved higher test R2 (77.42% vs 75.81%), lower MAE (18.60 vs 18.81 Lakhs), and offers fast, deterministic inference.",
+  "dataset": {
+    "source": "Kaggle Bengaluru House Price Dataset",
+    "license": "CC0: Public Domain",
+    "initial_rows": 13320,
+    "cleaned_rows": 10228,
+    "train_rows": 8182,
+    "test_rows": 2046,
+    "test_split_ratio": 0.2,
+    "random_seed": 42,
+    "features": [
+      "location",
+      "total_sqft",
+      "bath",
+      "bhk"
+    ],
+    "total_supported_locations": 238
+  },
+  "selected_metrics": {
+    "r2_score": 0.7742,
+    "mae_lakhs": 18.6,
+    "mae_rupees": 1860366,
+    "rmse_lakhs": 33.4,
+    "rmse_rupees": 3339809,
+    "accuracy_percentage": 77.42
+  },
+  "models_comparison": {
+    "ridge_regression": {
+      "name": "Ridge Regression (alpha=1.0)",
+      "r2_score": 0.7742,
+      "mae_lakhs": 18.6,
+      "rmse_lakhs": 33.4,
+      "accuracy_percentage": 77.42
+    },
+    "random_forest": {
+      "name": "Random Forest Regressor (n_estimators=100, max_depth=15)",
+      "r2_score": 0.7581,
+      "mae_lakhs": 18.81,
+      "rmse_lakhs": 34.57,
+      "accuracy_percentage": 75.81
+    }
+  },
+  "preprocessing_steps": [
+    "Whitespace trimming & normalization for location strings",
+    "BHK extraction from categorical size descriptors",
+    "Parsing range/non-numeric total_sqft into mean floats",
+    "Elimination of unrealistic records (sqft/BHK < 300)",
+    "Elimination of excessive bathroom ratios (bath > BHK + 2)",
+    "Consolidation of rare locations (< 10 occurrences) into 'Other'",
+    "Removal of price-per-sqft outliers outside 1 standard deviation per location",
+    "StandardScaler normalization on continuous features ('total_sqft', 'bath', 'bhk')",
+    "OneHotEncoder on categorical 'location' with handle_unknown='ignore'"
+  ]
+}

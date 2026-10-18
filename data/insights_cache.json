@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-10-18T16:40:09.990032",
+  "summary": {
+    "total_listings": 10228,
+    "avg_price_lakhs": 90.97,
+    "median_price_lakhs": 67.0,
+    "min_price_lakhs": 10.0,
+    "max_price_lakhs": 2200.0,
+    "avg_sqft": 1505.4,
+    "avg_pps_rupees": 5645.0
+  },
+  "price_distribution": {
+    "< \u20b950L": 2655,
+    "\u20b950L - \u20b91Cr": 4972,
+    "\u20b91Cr - \u20b91.5Cr": 1342,
+    "\u20b91.5Cr - \u20b92Cr": 519,
+    "\u20b92Cr - \u20b93Cr": 442,
+    "> \u20b93Cr": 298
+  },
+  "bhk_distribution": {
+    "1 BHK": {
+      "count": 519,
+      "avg_price_lakhs": 36.51,
+      "avg_sqft": 709.6
+    },
+    "2 BHK": {
+      "count": 4748,
+      "avg_price_lakhs": 58.68,
+      "avg_sqft": 1139.8
+    },
+    "3 BHK": {
+      "count": 3996,
+      "avg_price_lakhs": 102.86,
+      "avg_sqft": 1656.9
+    },
+    "4 BHK": {
+      "count": 742,
+      "avg_price_lakhs": 229.05,
+      "avg_sqft": 2982.8
+    },
+    "5 BHK": {
+      "count": 110,
+      "avg_price_lakhs": 233.28,
+      "avg_sqft": 3182.7
+    }
+  },
+  "top_locations": [
+    {
+      "location": "Whitefield",
+      "listing_count": 479,
+      "avg_price_lakhs": 95.1,
+      "median_price_lakhs": 71.0,
+      "avg_pps_rupees": 5459.0
+    },
+    {
+      "location": "Sarjapur Road",
+      "listing_count": 296,
+      "avg_price_lakhs": 99.29,
+      "median_price_lakhs": 78.0,
+      "avg_pps_rupees": 5837.0
+    },
+    {
+      "location": "Electronic City",
+      "listing_count": 279,
+      "avg_price_lakhs": 51.09,
+      "median_price_lakhs": 45.0,
+      "avg_pps_rupees": 4346.0
+    },
+    {
+      "location": "Kanakpura Road",
+      "listing_count": 190,
+      "avg_price_lakhs": 63.54,
+      "median_price_lakhs": 62.0,
+      "avg_pps_rupees": 4994.0
+    },
+    {
+      "location": "Yelahanka",
+      "listing_count": 169,
+      "avg_price_lakhs": 72.75,
+      "median_price_lakhs": 65.25,
+      "avg_pps_rupees": 5049.0
+    },
+    {
+      "location": "Uttarahalli",
+      "listing_count": 167,
+      "avg_price_lakhs": 52.42,
+      "median_price_lakhs": 48.48,
+      "avg_pps_rupees": 4070.0
+    },
+    {
+      "location": "Raja Rajeshwari Nagar",
+      "listing_count": 164,
+      "avg_price_lakhs": 58.85,
+      "median_price_lakhs": 52.23,
+      "avg_pps_rupees": 4227.0
+    },
+    {
+      "location": "Thanisandra",
+      "listing_count": 151,
+      "avg_price_lakhs": 82.5,
+      "median_price_lakhs": 79.0,
+      "avg_pps_rupees": 5753.0
+    },
+    {
+      "location": "Marathahalli",
+      "listing_count": 149,
+      "avg_price_lakhs": 92.51,
+      "median_price_lakhs": 73.0,
+      "avg_pps_rupees": 5640.0
+    },
+    {
+      "location": "Bannerghatta Road",
+      "listing_count": 145,
+      "avg_price_lakhs": 81.87,
+      "median_price_lakhs": 69.0,
+      "avg_pps_rupees": 5330.0
+    }
+  ],
+  "area_vs_price": [
+    {
+      "sqft": 897.0,
+      "avg_price": 43.58
+    },
+    {
+      "sqft": 1037.0,
+      "avg_price": 49.36
+    },
+    {
+      "sqft": 1113.0,
+      "avg_price": 52.42
+    },
+    {
+      "sqft": 1172.0,
+      "avg_price": 57.27
+    },
+    {
+      "sqft": 1213.0,
+      "avg_price": 66.16
+    },
+    {
+      "sqft": 1283.0,
+      "avg_price": 67.6
+    },
+    {
+      "sqft": 1379.0,
+      "avg_price": 73.99
+    },
+    {
+      "sqft": 1495.0,
+      "avg_price": 81.73
+    },
+    {
+      "sqft": 1638.0,
+      "avg_price": 99.63
+    },
+    {
+      "sqft": 1834.0,
+      "avg_price": 119.42
+    },
+    {
+      "sqft": 2371.0,
+      "avg_price": 180.06
+    }
+  ],
+  "model_comparison": {
+    "ridge_regression": {
+      "name": "Ridge Regression (alpha=1.0)",
+      "r2_score": 0.7742,
+      "mae_lakhs": 18.6,
+      "rmse_lakhs": 33.4,
+      "accuracy_percentage": 77.42
+    },
+    "random_forest": {
+      "name": "Random Forest Regressor (n_estimators=100, max_depth=15)",
+      "r2_score": 0.7581,
+      "mae_lakhs": 18.81,
+      "rmse_lakhs": 34.57,
+      "accuracy_percentage": 75.81
+    }
+  }
+}
