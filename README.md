@@ -477,3 +477,5 @@ On production hosting platforms (Render, Railway, Vercel, AWS):
 - **Repository**: [https://github.com/your-username/homevalue-ai](https://github.com/your-username/homevalue-ai)
 - **Tech Stack**: Python 3.13, Flask, Scikit-learn, SQLite, Chart.js, HTML5/CSS3.
 
+#   H o m e V a l u e - A I - H o u s e - p r i c e - p r e d i c t i o n  
+ 
