@@ -42,3 +42,12 @@ class Config:
     MAX_BHK = 16
     MIN_BATH = 1
     MAX_BATH = 16
+
+    # Map & Geospatial Configuration
+    COORDINATES_PATH = DATA_DIR / "bengaluru_coordinates.json"
+    GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", os.getenv("VITE_GOOGLE_MAPS_API_KEY", "")).strip()
+    MAP_DEFAULT_LAT = float(os.getenv("MAP_DEFAULT_LAT", "12.9716"))
+    MAP_DEFAULT_LNG = float(os.getenv("MAP_DEFAULT_LNG", "77.5946"))
+    MAP_DEFAULT_ZOOM = int(os.getenv("MAP_DEFAULT_ZOOM", "11"))
+    NOMINATIM_USER_AGENT = os.getenv("NOMINATIM_USER_AGENT", "HomeValueAI/2.0 (realestate-valuation-platform)")
+

@@ -255,6 +255,8 @@ def train_and_evaluate(cleaned_df, initial_rows, cleaned_rows):
         },
         "selected_metrics": {
             "r2_score": round(selected_metrics["r2"], 4),
+            "test_r2_score": round(selected_metrics["r2"], 4),
+            "test_r2_percentage": round(selected_metrics["r2"] * 100, 2),
             "mae_lakhs": round(selected_metrics["mae"], 2),
             "mae_rupees": int(round(selected_metrics["mae"] * 100000)),
             "rmse_lakhs": round(selected_metrics["rmse"], 2),
@@ -265,6 +267,7 @@ def train_and_evaluate(cleaned_df, initial_rows, cleaned_rows):
             "ridge_regression": {
                 "name": "Ridge Regression (alpha=1.0)",
                 "r2_score": round(ridge_r2, 4),
+                "test_r2_score": round(ridge_r2, 4),
                 "mae_lakhs": round(ridge_mae, 2),
                 "rmse_lakhs": round(ridge_rmse, 2),
                 "accuracy_percentage": round(ridge_r2 * 100, 2),
@@ -272,6 +275,7 @@ def train_and_evaluate(cleaned_df, initial_rows, cleaned_rows):
             "random_forest": {
                 "name": "Random Forest Regressor (n_estimators=100, max_depth=15)",
                 "r2_score": round(rf_r2, 4),
+                "test_r2_score": round(rf_r2, 4),
                 "mae_lakhs": round(rf_mae, 2),
                 "rmse_lakhs": round(rf_rmse, 2),
                 "accuracy_percentage": round(rf_r2 * 100, 2),

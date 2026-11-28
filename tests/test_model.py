@@ -81,3 +81,4 @@ def test_pipeline_monotonicity_sanity():
     pred_small = pipeline.predict(small_df)[0]
     pred_large = pipeline.predict(large_df)[0]
     assert pred_large > pred_small, f"Larger property ({pred_large}) should cost more than smaller ({pred_small})"
+

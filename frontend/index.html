@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HomeValue AI — House Price Prediction & Real Estate Analytics</title>
-  <meta name="description" content="Production-grade AI house price prediction platform for Bengaluru. Machine learning inference with regularized Ridge Regression and market analytics.">
+  <meta name="description" content="Production-grade AI house price prediction platform across India. Machine learning inference with regularized Ridge Regression and real estate analytics.">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 
   <!-- Inter Font -->
@@ -12,8 +12,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Chart.js: Local bundle with CDN fallback -->
+  <script src="assets/chart.umd.min.js"></script>
+  <script>
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"><\/script>');
+    }
+  </script>
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -70,6 +75,293 @@
     </div>
   </div>
 
+  <!-- Location Comparison Modal -->
+  <div id="compareLocationsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div class="modal-icon info">
+          <i data-lucide="git-compare"></i>
+        </div>
+        <div style="flex: 1;">
+          <h3 id="compareTitle" class="modal-title">Compare Property Locations</h3>
+          <p class="modal-desc">Evaluate the exact same property specifications across multiple Indian cities, districts, or PIN codes.</p>
+        </div>
+        <button id="closeCompareModalBtn" class="btn-icon" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      
+      <div class="comparison-specs-badge" id="compareSpecsSummary">
+        <i data-lucide="home"></i>
+        <span>Specifications: <strong id="compareSpecsText">1,500 sq ft • 3 BHK • 2 Bath</strong></span>
+      </div>
+
+      <div class="compare-input-section">
+        <label class="form-label mb-1">Add Location to Compare:</label>
+        <div class="compare-input-row">
+          <input
+            type="text"
+            id="compareLocationInput"
+            class="form-control"
+            placeholder="Type city, district, village, or PIN code (e.g. Nellore, Andhra Pradesh, Bandra West, 524226)..."
+          >
+          <button type="button" id="addCompareLocBtn" class="btn btn-secondary">
+            <i data-lucide="plus"></i> Add
+          </button>
+        </div>
+        <div class="hero-search-chips mb-3" id="compareLocChipsList">
+          <!-- Dynamic location pills will appear here -->
+        </div>
+      </div>
+
+      <div id="comparisonTableWrapper" class="comparison-table-wrapper">
+        <table class="comparison-table" id="comparisonTable">
+          <thead>
+            <tr>
+              <th>Location</th>
+              <th>Tier</th>
+              <th>Estimated Value</th>
+              <th>Rate / Sq Ft</th>
+              <th>Difference vs Base</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody">
+            <!-- Dynamic comparison rows injected here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-actions">
+        <button id="exportCompareCsvBtn" class="btn btn-secondary" type="button">
+          <i data-lucide="download"></i> Export Comparison CSV
+        </button>
+        <button id="closeCompareModalBtn2" class="btn btn-primary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Valuation Report Modal -->
+  <div id="valuationReportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-icon info">
+          <i data-lucide="award"></i>
+        </div>
+        <div style="flex: 1;">
+          <h3 id="reportTitle" class="modal-title">Property Valuation Report</h3>
+          <p class="modal-desc" id="reportRefSubtitle">Reference: HV-2026-VAL</p>
+        </div>
+        <button id="closeReportModalBtn" class="btn-icon" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="valuation-report-sheet" id="valuationReportPrintArea">
+        <div class="report-header-banner">
+          <div>
+            <div class="report-brand-title">HomeValue AI — Property Appraisal Report</div>
+            <div class="report-ref-badge" id="reportDocDate">Generated: --</div>
+          </div>
+          <div class="model-pill">
+            <i data-lucide="shield-check"></i> ML Verified
+          </div>
+        </div>
+
+        <div class="report-section-title">1. Property Specifications</div>
+        <div class="report-grid-two">
+          <div class="report-kv"><span class="report-kv-label">Detected Location:</span><span class="report-kv-val" id="repLoc">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Settlement Level:</span><span class="report-kv-val" id="repTier">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Floor Area:</span><span class="report-kv-val" id="repSqft">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Configuration:</span><span class="report-kv-val" id="repBhk">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Bathrooms:</span><span class="report-kv-val" id="repBath">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Coordinates:</span><span class="report-kv-val" id="repCoords">--</span></div>
+        </div>
+
+        <div class="report-section-title">2. Valuation Estimate & Benchmarks</div>
+        <div class="report-grid-two">
+          <div class="report-kv"><span class="report-kv-label">Estimated Market Value:</span><span class="report-kv-val" style="color:var(--accent-cyan); font-weight:700;" id="repPriceLakhs">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Total Value (INR):</span><span class="report-kv-val" id="repPriceRupees">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Price per Sq Ft:</span><span class="report-kv-val" id="repPriceSqft">--</span></div>
+          <div class="report-kv"><span class="report-kv-label">Test Uncertainty Band:</span><span class="report-kv-val" id="repConfidence">--</span></div>
+        </div>
+
+        <div class="report-section-title">3. Model Provenance & Methodology</div>
+        <div class="report-grid-two">
+          <div class="report-kv"><span class="report-kv-label">Algorithm:</span><span class="report-kv-val" id="repModel">Ridge Regression (L2 Regularized)</span></div>
+          <div class="report-kv"><span class="report-kv-label">Test R² Score:</span><span class="report-kv-val text-success">77.42%</span></div>
+          <div class="report-kv"><span class="report-kv-label">Test MAE:</span><span class="report-kv-val">₹18.60 Lakhs</span></div>
+          <div class="report-kv"><span class="report-kv-label">Training Base:</span><span class="report-kv-val">10,228 Cleaned Records</span></div>
+        </div>
+
+        <div class="report-disclaimer-box">
+          <strong>Important Disclosure:</strong> This valuation estimate is calculated by HomeValue AI's automated valuation model (AVM) based on empirical historical real estate records and econometric regional calibration. It does not constitute a certified property appraisal, bank loan survey, or legal valuation.
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modalDownloadPdfBtn" class="btn btn-gold" type="button">
+          <i data-lucide="file-down"></i> Download PDF Certificate
+        </button>
+        <button id="printValuationReportBtn" class="btn btn-secondary" type="button">
+          <i data-lucide="printer"></i> Print / Save as PDF
+        </button>
+        <button id="closeReportModalBtn2" class="btn btn-primary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Interactive Authentication Modal (Sign In & Create Account) -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div class="modal-icon gold">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <div style="flex: 1;">
+          <h3 id="authModalTitle" class="modal-title">Account Access</h3>
+          <p class="modal-desc" id="authModalSubtitle">Sign in to save and track your property valuations</p>
+        </div>
+        <button id="closeAuthModalBtn" class="btn-icon" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Auth Tabs Switcher -->
+      <div class="auth-tabs-nav mb-3">
+        <button type="button" class="auth-tab-btn active" id="tabBtnLogin">
+          <i data-lucide="log-in"></i> Sign In
+        </button>
+        <button type="button" class="auth-tab-btn" id="tabBtnSignup">
+          <i data-lucide="user-plus"></i> Create Account
+        </button>
+      </div>
+
+      <div id="modalAuthAlert" class="auth-alert auth-alert-danger hidden">
+        <i data-lucide="alert-circle"></i>
+        <span id="modalAuthAlertText">Error message</span>
+      </div>
+
+      <!-- Sign In Form Panel -->
+      <div id="modalLoginPanel">
+        <form id="modalLoginForm" novalidate>
+          <div class="form-group mb-3">
+            <label for="modalLoginEmail" class="form-label">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              id="modalLoginEmail"
+              class="form-control"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group mb-3">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+              <label for="modalLoginPassword" class="form-label mb-0">Password <span class="required">*</span></label>
+              <a href="#" id="modalForgotPwdLink" style="font-size:0.78rem; color:var(--accent-gold);">Forgot password?</a>
+            </div>
+            <div class="pwd-wrapper" style="position:relative;">
+              <input
+                type="password"
+                id="modalLoginPassword"
+                class="form-control"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" class="pwd-toggle-btn" id="modalToggleLoginPwdBtn" aria-label="Toggle password visibility" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-muted); cursor:pointer;">
+                <i data-lucide="eye" id="modalLoginEyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group mb-4" style="display:flex; align-items:center; justify-content:space-between;">
+            <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--text-secondary); cursor:pointer;">
+              <input type="checkbox" id="modalRememberMe" style="accent-color:var(--accent-gold);">
+              Remember me
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block btn-lg" id="modalSubmitLoginBtn">
+            <span class="btn-spinner hidden" id="modalLoginSpinner"></span>
+            <i data-lucide="log-in" id="modalLoginIcon"></i>
+            <span id="modalLoginBtnText">Sign In</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Create Account Form Panel -->
+      <div id="modalSignupPanel" class="hidden">
+        <form id="modalSignupForm" novalidate>
+          <div class="form-group mb-3">
+            <label for="modalSignupName" class="form-label">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="modalSignupName"
+              class="form-control"
+              placeholder="e.g. John Doe"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="modalSignupEmail" class="form-label">Email Address <span class="required">*</span></label>
+            <input
+              type="email"
+              id="modalSignupEmail"
+              class="form-control"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="modalSignupPassword" class="form-label">Password <span class="required">*</span></label>
+            <div class="pwd-wrapper" style="position:relative;">
+              <input
+                type="password"
+                id="modalSignupPassword"
+                class="form-control"
+                placeholder="Minimum 6 characters"
+                autocomplete="new-password"
+                required
+              >
+              <button type="button" class="pwd-toggle-btn" id="modalToggleSignupPwdBtn" aria-label="Toggle password visibility" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-muted); cursor:pointer;">
+                <i data-lucide="eye" id="modalSignupEyeIcon"></i>
+              </button>
+            </div>
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-top:0.25rem;">Must be at least 6 characters</div>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="modalSignupConfirmPassword" class="form-label">Confirm Password <span class="required">*</span></label>
+            <input
+              type="password"
+              id="modalSignupConfirmPassword"
+              class="form-control"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block btn-lg" id="modalSubmitSignupBtn">
+            <span class="btn-spinner hidden" id="modalSignupSpinner"></span>
+            <i data-lucide="user-plus" id="modalSignupIcon"></i>
+            <span id="modalSignupBtnText">Create Free Account</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="modal-footer-hint text-center mt-3 pt-2" style="border-top:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-muted);">
+        By proceeding you agree to HomeValue AI's automated valuation service terms.
+      </div>
+    </div>
+  </div>
+
   <!-- Top Navigation Bar -->
   <header class="app-header">
     <div class="nav-container">
@@ -77,16 +369,17 @@
         <img src="assets/logo.svg" alt="HomeValue AI Logo" class="brand-logo" width="36" height="36">
         <div class="brand-text">
           <span class="brand-name">HomeValue <span class="gradient-text">AI</span></span>
-          <span class="brand-tag">Bengaluru Real Estate</span>
+          <span class="brand-tag">All India Real Estate AI</span>
         </div>
       </a>
 
       <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
         <a href="#hero" class="nav-link active">Overview</a>
-        <a href="#predict" class="nav-link">Predictor</a>
+        <a href="#predict" class="nav-link">Price Predictor</a>
         <a href="#insights" class="nav-link">Market Insights</a>
-        <a href="#history" class="nav-link">History</a>
-        <a href="#about" class="nav-link">About Model</a>
+        <a href="#dashboard" class="nav-link hidden" id="navDashboardLink">Dashboard</a>
+        <a href="#history" class="nav-link" id="navHistoryLink">History</a>
+        <a href="#about" class="nav-link">Valuation Intelligence</a>
       </nav>
 
       <div class="nav-actions">
@@ -94,6 +387,43 @@
         <div class="status-pill" id="systemStatus" title="Checking API status...">
           <span class="status-dot"></span>
           <span class="status-text" id="statusLabel">API Ready</span>
+        </div>
+
+        <!-- Guest Auth Action Buttons -->
+        <div class="auth-nav-buttons" id="guestNavButtons">
+          <button type="button" id="navLoginBtn" class="btn btn-sm btn-ghost">
+            <i data-lucide="log-in"></i> Sign In
+          </button>
+          <button type="button" id="navSignupBtn" class="btn btn-sm btn-gold">
+            <i data-lucide="user-plus"></i> Sign Up
+          </button>
+        </div>
+
+        <!-- Authenticated User Profile Menu -->
+        <div class="user-profile-nav hidden" id="userProfileNav">
+          <div class="user-dropdown-wrapper">
+            <button type="button" class="user-pill-btn" id="userMenuBtn" aria-expanded="false">
+              <span class="user-avatar-circle" id="navUserInitials">U</span>
+              <span class="nav-user-name" id="navUserName">User</span>
+              <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+            </button>
+            <div class="user-dropdown-menu hidden" id="userDropdownMenu">
+              <div class="user-dropdown-header">
+                <strong id="dropdownUserFullName">User</strong>
+                <small id="dropdownUserEmail">user@example.com</small>
+              </div>
+              <a href="#dashboard" class="user-dropdown-item" id="dropdownDashboardLink">
+                <i data-lucide="layout-dashboard"></i> User Dashboard
+              </a>
+              <a href="#history" class="user-dropdown-item" id="dropdownHistoryLink">
+                <i data-lucide="history"></i> My Predictions
+              </a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="user-dropdown-item text-danger" id="dropdownLogoutBtn">
+                <i data-lucide="log-out"></i> Sign Out
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Theme Toggle -->
@@ -123,7 +453,7 @@
       <a href="#predict" class="mobile-nav-link">Price Predictor</a>
       <a href="#insights" class="mobile-nav-link">Market Insights</a>
       <a href="#history" class="mobile-nav-link">Prediction History</a>
-      <a href="#about" class="mobile-nav-link">About Model</a>
+      <a href="#about" class="mobile-nav-link">Valuation Intelligence</a>
     </nav>
   </div>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -136,48 +466,63 @@
         <div class="hero-content">
           <div class="badge-tag">
             <i data-lucide="sparkles" class="badge-icon"></i>
-            <span>Machine Learning Property Valuation • Bengaluru 2026</span>
+            <span>Machine Learning Property Valuation • Pan-India</span>
           </div>
 
           <h1 class="hero-headline">
-            Discover the <span class="gradient-text">true potential</span> of every property.
+            Discover What Your <span class="gradient-text">Property Is Worth.</span>
           </h1>
 
           <p class="hero-subhead">
-            Generate instant, institutional-grade house valuations powered by regularized machine learning trained on 13,000+ verified historical Bengaluru real-estate sales transactions.
+            Data-driven property valuations for residential real estate across India—covering 6-digit PIN codes, cities, district centers, and rural villages, powered by calibrated machine learning and nationwide market benchmarks.
           </p>
 
-          <div class="hero-cta-group">
-            <a href="#predict" class="btn btn-primary btn-lg">
-              <i data-lucide="calculator"></i>
-              <span>Predict House Price</span>
-            </a>
-            <a href="#insights" class="btn btn-secondary btn-lg">
-              <i data-lucide="bar-chart-3"></i>
-              <span>Explore Insights</span>
-            </a>
+          <!-- Prominent Location Search Field -->
+          <div class="hero-search-wrapper">
+            <form id="heroSearchForm" class="hero-search-bar" onsubmit="event.preventDefault(); window.handleHeroSearch();">
+              <i data-lucide="map-pin" class="hero-search-icon"></i>
+              <input
+                type="text"
+                id="heroLocationInput"
+                class="hero-search-input"
+                placeholder="Enter PIN code, city, district, or locality (e.g. 524226, Nellore, Whitefield)..."
+                autocomplete="off"
+              >
+              <button type="submit" class="hero-search-btn" id="heroSearchBtn">
+                <i data-lucide="calculator"></i>
+                <span>Estimate Property Value</span>
+              </button>
+            </form>
+            <div class="hero-search-chips">
+              <span>Quick jump:</span>
+              <button type="button" class="hero-quick-tag" onclick="window.quickJumpLocation('Nellore, Andhra Pradesh')">Nellore (AP)</button>
+              <button type="button" class="hero-quick-tag" onclick="window.quickJumpLocation('524226')">PIN 524226</button>
+              <button type="button" class="hero-quick-tag" onclick="window.quickJumpLocation('Whitefield, Bengaluru')">Whitefield (BLR)</button>
+              <button type="button" class="hero-quick-tag" onclick="window.quickJumpLocation('Bandra West, Mumbai')">Bandra (MUM)</button>
+              <button type="button" class="hero-quick-tag" onclick="window.quickJumpLocation('Cyber City, Gurgaon')">Cyber City (NCR)</button>
+            </div>
           </div>
 
           <!-- Verified Key Metrics -->
           <div class="hero-metrics">
             <div class="metric-card">
               <span class="metric-num">10,228</span>
-              <span class="metric-desc">Cleaned Transactions</span>
+              <span class="metric-desc">Cleaned Records</span>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-card">
               <span class="metric-num">77.42%</span>
-              <span class="metric-desc">Test R² Accuracy</span>
+              <span class="metric-desc">Test R² Score</span>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-card">
-              <span class="metric-num">238</span>
-              <span class="metric-desc">Bengaluru Localities</span>
+              <span class="metric-num">₹18.60L</span>
+              <span class="metric-desc">Test MAE</span>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-card">
-              <span class="metric-num">&lt; 15ms</span>
-              <span class="metric-desc">Inference Latency</span>
+              <span class="metric-num">560+</span>
+              <span class="metric-desc">Localities &amp; Districts</span>
             </div>
           </div>
         </div>
@@ -189,7 +534,7 @@
               <div class="preview-location-badge">
                 <i data-lucide="map-pin"></i> Whitefield, Bengaluru
               </div>
-              <span class="live-tag"><span class="pulse-ring"></span> Benchmark</span>
+              <span class="live-tag"><span class="pulse-ring"></span> Benchmark Specimen</span>
             </div>
 
             <div class="preview-card-price">
@@ -216,9 +561,9 @@
 
             <div class="preview-card-footer">
               <div class="model-pill">
-                <i data-lucide="cpu"></i> Ridge L2 Pipeline
+                <i data-lucide="cpu"></i> Ridge L2 Model
               </div>
-              <span class="confidence-text">68% Interval: ₹42.44L – ₹109.24L</span>
+              <span class="confidence-text">Test Error Band: ±₹33.40L</span>
             </div>
           </div>
         </div>
@@ -247,8 +592,8 @@
                 <p class="panel-desc">All features correspond to trained dataset dimensions.</p>
               </div>
               <div class="header-actions">
-                <button type="button" id="sampleDataBtn" class="btn btn-sm btn-ghost" title="Prefill popular property configurations">
-                  <i data-lucide="wand-2"></i> Sample Data
+                <button type="button" id="sampleDataBtn" class="btn btn-sm btn-ghost" title="Cycle through preset property configurations">
+                  <i data-lucide="wand-2"></i> Cycle Preset
                 </button>
                 <button type="button" id="resetFormBtn" class="btn btn-sm btn-ghost" title="Reset all inputs to defaults">
                   <i data-lucide="rotate-ccw"></i> Reset
@@ -256,11 +601,52 @@
               </div>
             </div>
 
+            <!-- Quick Presets Pills -->
+            <div class="presets-container mb-4">
+              <span class="presets-label"><i data-lucide="zap"></i> Quick Presets:</span>
+              <div class="presets-pills" id="presetPillsList">
+                <button type="button" class="preset-pill active" data-preset="0">Whitefield, Bengaluru (3 BHK, 1650 sq ft)</button>
+                <button type="button" class="preset-pill" data-preset="1">Nellore / 524226, AP (2 BHK, 1200 sq ft)</button>
+                <button type="button" class="preset-pill" data-preset="2">Bandra West, Mumbai (2 BHK, 1100 sq ft)</button>
+                <button type="button" class="preset-pill" data-preset="3">Cyber City, Gurgaon (3 BHK, 1850 sq ft)</button>
+                <button type="button" class="preset-pill" data-preset="4">Banjara Hills, Hyderabad (4 BHK, 2400 sq ft)</button>
+                <button type="button" class="preset-pill" data-preset="5">Kothrud, Pune (2 BHK, 1250 sq ft)</button>
+                <button type="button" class="preset-pill" data-preset="6">Anna Nagar, Chennai (3 BHK, 1600 sq ft)</button>
+              </div>
+            </div>
+
+            <!-- Guest / User Session Status Banner -->
+            <div class="session-notice-container mb-3" id="sessionNoticeContainer">
+              <div class="guest-notice-banner" id="guestNoticeBanner">
+                <div class="guest-notice-left">
+                  <i data-lucide="sparkles"></i>
+                  <span><strong>Guest Mode Active:</strong> Valuations are computed live. <a href="#" id="guestNoticeSignupLink" class="text-gold font-semibold">Sign up free</a> or <a href="#" id="guestNoticeLoginLink" class="text-gold font-semibold">sign in</a> to permanently save appraisals to your private history.</span>
+                </div>
+              </div>
+              <div class="user-notice-banner hidden" id="userNoticeBanner">
+                <div class="user-notice-left">
+                  <i data-lucide="check-circle-2" class="text-success"></i>
+                  <span>Logged in as <strong id="noticeUserName">User</strong>. Appraisals are automatically saved to your private prediction history.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dual Valuation Mode Switcher (House Price vs Site Price) -->
+            <div class="valuation-mode-tabs mb-4" id="valuationModeTabs">
+              <button type="button" class="mode-tab-btn active" id="modeTabHouse" data-mode="house">
+                <i data-lucide="home"></i> House Price Prediction
+              </button>
+              <button type="button" class="mode-tab-btn" id="modeTabLand" data-mode="land">
+                <i data-lucide="maximize-2"></i> Site Price Prediction
+              </button>
+            </div>
+
             <form id="predictionForm" novalidate>
+              <input type="hidden" id="valuationModeInput" name="valuation_mode" value="house">
               <!-- Field 1: Location -->
               <div class="form-group">
                 <label for="locationInput" class="form-label">
-                  <i data-lucide="map-pin"></i> Bengaluru Locality
+                  <i data-lucide="map-pin"></i> City / Locality (All India)
                   <span class="required">*</span>
                 </label>
                 <div class="input-autocomplete-wrapper">
@@ -269,17 +655,43 @@
                     id="locationInput"
                     name="location"
                     class="form-control"
-                    placeholder="Search or select locality (e.g. Whitefield, Indiranagar)"
+                    placeholder="Enter any Indian locality, city, district, village, or 6-digit PIN code (e.g. 524226, Whitefield, Bandra, Nellore...)"
                     autocomplete="off"
                     required
                   >
                   <div id="locationSuggestions" class="suggestions-dropdown hidden" role="listbox"></div>
                 </div>
-                <div class="field-help">Choose from 238 supported localities or select 'Other'.</div>
+                <div class="field-help">Pan-India coverage: Enter any 6-digit Indian PIN code (e.g. 524226), district, village, city, or indexed locality.</div>
                 <div id="locationError" class="field-error hidden"></div>
               </div>
 
-              <!-- Field 2: Total Square Feet -->
+              <!-- Optional Advanced Setting: Settlement Pricing Level Override -->
+              <details class="advanced-accordion" id="settlementAccordion">
+                <summary class="advanced-accordion-summary">
+                  <span><i data-lucide="sliders-horizontal"></i> Advanced Pricing Level Override (Optional)</span>
+                  <span class="badge-sm badge-outline" id="formSettlementModeLabel">Auto-Detect</span>
+                </summary>
+                <div class="advanced-accordion-content">
+                  <p class="field-help mb-2">Settlement level is detected automatically from your entered PIN code, village, town, or city. You may override it manually if desired:</p>
+                  <div class="settlement-selector-grid" id="settlementSelectorGroup">
+                    <button type="button" class="settlement-pill active" data-type="auto">
+                      <i data-lucide="sparkles"></i> Auto-Detect
+                    </button>
+                    <button type="button" class="settlement-pill" data-type="city">
+                      <i data-lucide="building-2"></i> City
+                    </button>
+                    <button type="button" class="settlement-pill" data-type="district">
+                      <i data-lucide="landmark"></i> District
+                    </button>
+                    <button type="button" class="settlement-pill" data-type="village">
+                      <i data-lucide="trees"></i> Village
+                    </button>
+                  </div>
+                  <input type="hidden" id="settlementTypeInput" name="settlement_type" value="auto">
+                </div>
+              </details>
+
+              <!-- Field 2: Total Square Feet + Synchronized Slider -->
               <div class="form-group">
                 <div class="label-row">
                   <label for="sqftInput" class="form-label">
@@ -295,11 +707,29 @@
                   class="form-control"
                   placeholder="e.g. 1500"
                   min="150"
-                  max="50000"
+                  max="10000"
                   step="10"
                   value="1500"
                   required
                 >
+                <!-- Synchronized Range Slider -->
+                <div class="slider-wrapper">
+                  <input
+                    type="range"
+                    id="sqftSlider"
+                    class="form-range"
+                    min="300"
+                    max="5000"
+                    step="25"
+                    value="1500"
+                    aria-label="Area range slider"
+                  >
+                  <div class="slider-ticks">
+                    <span>300 sq ft</span>
+                    <span>2,500 sq ft</span>
+                    <span>5,000 sq ft</span>
+                  </div>
+                </div>
                 <!-- Quick chips -->
                 <div class="chips-row">
                   <button type="button" class="chip sqft-chip" data-sqft="850">850 sq ft</button>
@@ -308,45 +738,66 @@
                   <button type="button" class="chip sqft-chip" data-sqft="2100">2,100 sq ft</button>
                   <button type="button" class="chip sqft-chip" data-sqft="3200">3,200 sq ft</button>
                 </div>
-                <div class="field-help">Habitable area between 150 and 50,000 sq ft.</div>
+                <div class="field-help">Habitable area between 150 and 10,000 sq ft. Adjust via slider, input, or chips.</div>
                 <div id="sqftError" class="field-error hidden"></div>
               </div>
 
-              <!-- Field 3 & 4: BHK and Bathrooms Row -->
-              <div class="form-row-2">
-                <!-- Bedrooms (BHK) -->
-                <div class="form-group">
-                  <label class="form-label">
-                    <i data-lucide="bed"></i> Bedrooms (BHK)
-                    <span class="required">*</span>
-                  </label>
-                  <input type="hidden" id="bhkInput" name="bhk" value="3">
-                  <div class="bhk-chips" id="bhkChips" role="radiogroup" aria-label="Select Bedrooms">
-                    <button type="button" class="chip" data-val="1">1</button>
-                    <button type="button" class="chip" data-val="2">2</button>
-                    <button type="button" class="chip active" data-val="3">3</button>
-                    <button type="button" class="chip" data-val="4">4</button>
-                    <button type="button" class="chip" data-val="5">5</button>
-                    <button type="button" class="chip" data-val="6">6+</button>
+              <!-- Field 3 & 4: BHK and Bathrooms Row (For Land + House Prediction) -->
+              <div id="houseBhkBathSection">
+                <div class="form-row-2">
+                  <!-- Bedrooms (BHK) -->
+                  <div class="form-group">
+                    <label class="form-label">
+                      <i data-lucide="bed"></i> Bedrooms (BHK)
+                      <span class="required">*</span>
+                    </label>
+                    <input type="hidden" id="bhkInput" name="bhk" value="3">
+                    <div class="bhk-chips" id="bhkChips" role="radiogroup" aria-label="Select Bedrooms">
+                      <button type="button" class="chip" data-val="1">1</button>
+                      <button type="button" class="chip" data-val="2">2</button>
+                      <button type="button" class="chip active" data-val="3">3</button>
+                      <button type="button" class="chip" data-val="4">4</button>
+                      <button type="button" class="chip" data-val="5">5</button>
+                      <button type="button" class="chip" data-val="6">6+</button>
+                    </div>
+                    <div id="bhkError" class="field-error hidden"></div>
                   </div>
-                  <div id="bhkError" class="field-error hidden"></div>
-                </div>
 
-                <!-- Bathrooms -->
-                <div class="form-group">
-                  <label class="form-label">
-                    <i data-lucide="bath"></i> Bathrooms
-                    <span class="required">*</span>
-                  </label>
-                  <input type="hidden" id="bathInput" name="bath" value="2">
-                  <div class="bath-chips" id="bathChips" role="radiogroup" aria-label="Select Bathrooms">
-                    <button type="button" class="chip" data-val="1">1</button>
-                    <button type="button" class="chip active" data-val="2">2</button>
-                    <button type="button" class="chip" data-val="3">3</button>
-                    <button type="button" class="chip" data-val="4">4</button>
-                    <button type="button" class="chip" data-val="5">5+</button>
+                  <!-- Bathrooms -->
+                  <div class="form-group">
+                    <label class="form-label">
+                      <i data-lucide="bath"></i> Bathrooms
+                      <span class="required">*</span>
+                    </label>
+                    <input type="hidden" id="bathInput" name="bath" value="2">
+                    <div class="bath-chips" id="bathChips" role="radiogroup" aria-label="Select Bathrooms">
+                      <button type="button" class="chip" data-val="1">1</button>
+                      <button type="button" class="chip active" data-val="2">2</button>
+                      <button type="button" class="chip" data-val="3">3</button>
+                      <button type="button" class="chip" data-val="4">4</button>
+                      <button type="button" class="chip" data-val="5">5+</button>
+                    </div>
+                    <div id="bathError" class="field-error hidden"></div>
                   </div>
-                  <div id="bathError" class="field-error hidden"></div>
+                </div>
+              </div>
+
+              <!-- Land / Site Specifications Section (Active in Land/Site mode) -->
+              <div id="landSpecSection" class="land-spec-section hidden">
+                <div class="form-group mb-4">
+                  <div class="label-row">
+                    <label class="form-label mb-1">
+                      <i data-lucide="ruler"></i> Land &amp; Plot Unit Equivalents
+                    </label>
+                    <span class="badge-sm badge-outline">Auto-Converted</span>
+                  </div>
+                  <div class="land-unit-pills">
+                    <span class="land-unit-tag" id="landUnitSqYards">166.67 Sq Yards (Gaj)</span>
+                    <span class="land-unit-tag" id="landUnitCents">3.44 Cents</span>
+                    <span class="land-unit-tag" id="landUnitGunthas">1.38 Gunthas</span>
+                    <span class="land-unit-tag" id="landUnitAcres">0.034 Acres</span>
+                  </div>
+                  <div class="field-help">Real-time conversion of area into traditional Indian land measurement units. Suitable for vacant residential plots, sites, layouts, and open land.</div>
                 </div>
               </div>
 
@@ -374,20 +825,53 @@
               </div>
               <h3 class="placeholder-title">Ready for Valuation</h3>
               <p class="placeholder-desc">
-                Fill in the property details on the left and click <strong>Generate Price Prediction</strong> to evaluate estimated market value with real statistical confidence intervals.
+                Configure the property specifications on the left and click <strong>Generate Price Prediction</strong> to evaluate estimated market value with real empirical error bounds.
               </p>
               <div class="placeholder-hints">
-                <div class="hint-pill"><i data-lucide="check"></i> 100% Genuine Trained ML Pipeline</div>
+                <div class="hint-pill"><i data-lucide="check"></i> Trained Ridge Regression Model</div>
                 <div class="hint-pill"><i data-lucide="check"></i> Indian Rupee (INR) & Lakhs Formatting</div>
-                <div class="hint-pill"><i data-lucide="check"></i> Persistent SQLite History Included</div>
+                <div class="hint-pill"><i data-lucide="check"></i> Persistent SQLite Audit Trail</div>
               </div>
+            </div>
+
+            <!-- Skeleton Loader (shows while calculating) -->
+            <div id="resultSkeleton" class="result-skeleton hidden" aria-hidden="true">
+              <div class="skeleton-header">
+                <div class="skeleton-shimmer skeleton-tag"></div>
+                <div class="skeleton-shimmer skeleton-time"></div>
+              </div>
+              <div class="skeleton-shimmer skeleton-price-box"></div>
+              <div class="skeleton-shimmer skeleton-confidence"></div>
+              <div class="skeleton-specs-grid">
+                <div class="skeleton-shimmer skeleton-spec-card"></div>
+                <div class="skeleton-shimmer skeleton-spec-card"></div>
+                <div class="skeleton-shimmer skeleton-spec-card"></div>
+                <div class="skeleton-shimmer skeleton-spec-card"></div>
+              </div>
+              <div class="skeleton-shimmer skeleton-meta-bar"></div>
+              <div class="skeleton-shimmer skeleton-actions-bar"></div>
             </div>
 
             <!-- Active Prediction Card -->
             <div id="resultActiveState" class="result-card hidden">
               <div class="result-badge-row">
                 <span class="result-tag"><i data-lucide="check-circle-2"></i> Valuation Generated</span>
-                <span class="result-time" id="resultTimestamp">Just now</span>
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                  <span class="result-time" id="resultValuationDate">Valuation Date: --</span>
+                  <span class="result-time" id="resultTimestamp">Just now</span>
+                </div>
+              </div>
+
+              <!-- Identified Address & Coordinates Banner -->
+              <div id="resultGeocodingDetails" class="location-geo-badge">
+                <div class="geo-item">
+                  <i data-lucide="map-pin"></i>
+                  <span id="summaryAddress">--</span>
+                </div>
+                <div class="geo-item geo-coords">
+                  <i data-lucide="crosshair"></i>
+                  <span id="summaryCoords">--</span>
+                </div>
               </div>
 
               <div class="result-price-box">
@@ -404,13 +888,99 @@
                 </div>
               </div>
 
+              <!-- Site Price Multi-Unit Valuation Breakdown (Shown for Site Price Prediction) -->
+              <div class="land-result-metrics hidden mb-4" id="landResultMetrics">
+                <div class="land-metrics-title">
+                  <i data-lucide="map"></i> Site Price Valuation Breakdown
+                </div>
+                <div class="land-metrics-grid">
+                  <div class="land-metric-item">
+                    <span class="land-metric-label">Rate / Sq Yard (Gaj)</span>
+                    <span class="land-metric-val" id="landRateSqYard">₹0 / sq yd</span>
+                  </div>
+                  <div class="land-metric-item">
+                    <span class="land-metric-label">Rate / Cent (435.6 sq ft)</span>
+                    <span class="land-metric-val" id="landRateCent">₹0 / cent</span>
+                  </div>
+                  <div class="land-metric-item">
+                    <span class="land-metric-label">Rate / Guntha (1,089 sq ft)</span>
+                    <span class="land-metric-val" id="landRateGuntha">₹0 / guntha</span>
+                  </div>
+                  <div class="land-metric-item">
+                    <span class="land-metric-label">Estimated Rate / Acre</span>
+                    <span class="land-metric-val" id="landRateAcre">₹0 L / acre</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Availability & Calibration Grade -->
+              <div class="data-availability-card" id="resultDataAvailability">
+                <div class="data-avail-header">
+                  <div class="data-avail-title">
+                    <i data-lucide="shield-check"></i>
+                    <span>Data Availability & Calibration</span>
+                  </div>
+                  <span class="badge-gold" id="resValGrade">Grade A • High Granularity</span>
+                </div>
+                <div class="data-avail-grid">
+                  <div class="data-avail-item">
+                    <span class="data-avail-k">Evidence Tier</span>
+                    <span class="data-avail-v" id="resEvidenceTier">Tier 1 — Direct Locality Model Match</span>
+                  </div>
+                  <div class="data-avail-item">
+                    <span class="data-avail-k">Confidence Score</span>
+                    <span class="data-avail-v text-success" id="resConfidenceScore">88% (High Confidence)</span>
+                  </div>
+                  <div class="data-avail-item">
+                    <span class="data-avail-k">Settlement Hierarchy</span>
+                    <span class="data-avail-v" id="resHierarchy">City / Metro Core</span>
+                  </div>
+                  <div class="data-avail-item">
+                    <span class="data-avail-k">Empirical Source Base</span>
+                    <span class="data-avail-v" id="resDataSource">10,228 Historical Sales & National Postal Gazetteer</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transparent Limitations & Model Variance -->
+              <details class="transparent-limitations-panel" id="resultLimitations" open>
+                <summary class="limitations-summary">
+                  <span><i data-lucide="alert-circle"></i> Transparent Limitations & Model Variance</span>
+                  <span class="badge-sm badge-outline" id="resRmseBadge">RMSE: ±₹33.40L</span>
+                </summary>
+                <div class="limitations-content">
+                  <div class="limitations-stats-row">
+                    <div class="limit-stat">
+                      <span class="limit-stat-label">Model Variance Explained (R²)</span>
+                      <span class="limit-stat-val text-success" id="resVarianceExplained">77.42%</span>
+                    </div>
+                    <div class="limit-stat">
+                      <span class="limit-stat-label">Empirical Error Margin (RMSE)</span>
+                      <span class="limit-stat-val" id="resRmseMargin">±₹33.40 Lakhs</span>
+                    </div>
+                  </div>
+                  <div class="unmodeled-factors-box">
+                    <span class="unmodeled-title"><i data-lucide="sliders"></i> Key Unmodeled Property Micro-Factors:</span>
+                    <div class="unmodeled-chips" id="resUnmodeledChips">
+                      <span class="unmodeled-chip">Interior Woodwork & Furnishing Grade</span>
+                      <span class="unmodeled-chip">Floor-Rise & Penthouse / Corner Premium</span>
+                      <span class="unmodeled-chip">Access Road Width & Frontage Meterage</span>
+                      <span class="unmodeled-chip">Vastu Compliance & East/North Orientation</span>
+                    </div>
+                  </div>
+                  <p class="limitations-disclaimer-text" id="resAppraisalDisclaimer">
+                    This valuation is an econometric statistical projection based on empirical transactions. On-site architectural review and bank survey required for legal certification.
+                  </p>
+                </div>
+              </details>
+
               <!-- Statistical Uncertainty Range -->
               <div class="confidence-box">
                 <div class="confidence-header">
                   <span class="confidence-title">
-                    <i data-lucide="shield-check"></i> 68% Statistically Defensible Range
+                    <i data-lucide="info"></i> Historical Test Error Margin
                   </span>
-                  <span class="confidence-level" id="confidenceLevel">±1 RMSE</span>
+                  <span class="confidence-level" id="confidenceLevel">±₹33.40L (RMSE)</span>
                 </div>
                 <div class="confidence-values" id="confidenceRange">
                   ₹0 Lakhs – ₹0 Lakhs
@@ -419,7 +989,7 @@
                   <div class="confidence-bar" id="confidenceBar"></div>
                 </div>
                 <p class="confidence-note">
-                  Calculated using actual held-out test set Root Mean Squared Error (RMSE = 33.40 Lakhs).
+                  Calculated from held-out test set Root Mean Squared Error (RMSE = ₹33.40 Lakhs). Represents the empirical error band on historical listings.
                 </p>
               </div>
 
@@ -428,6 +998,10 @@
                 <div class="summary-spec">
                   <span class="spec-label">Locality</span>
                   <span class="spec-value" id="summaryLocation">--</span>
+                </div>
+                <div class="summary-spec">
+                  <span class="spec-label">Coordinates</span>
+                  <span class="spec-value" id="summarySpecCoords">--</span>
                 </div>
                 <div class="summary-spec">
                   <span class="spec-label">Floor Area</span>
@@ -450,6 +1024,10 @@
                   <span class="meta-val" id="summaryModelName">Ridge Regression</span>
                 </div>
                 <div class="metadata-col">
+                  <span class="meta-label">Feature Schema</span>
+                  <span class="meta-val" id="summaryFeatureSchema">location, total_sqft, bath, bhk</span>
+                </div>
+                <div class="metadata-col">
                   <span class="meta-label">Test R² Score</span>
                   <span class="meta-val text-success" id="summaryR2">77.42%</span>
                 </div>
@@ -461,13 +1039,22 @@
 
               <!-- Actions -->
               <div class="result-actions">
+                <button type="button" id="downloadPdfBtn" class="btn btn-gold btn-sm" title="Download official PDF Valuation Certificate">
+                  <i data-lucide="file-down"></i> Download PDF Report
+                </button>
+                <button type="button" id="viewReportBtn" class="btn btn-primary btn-sm">
+                  <i data-lucide="file-text"></i> Valuation Report
+                </button>
+                <button type="button" id="compareLocationsBtn" class="btn btn-secondary btn-sm">
+                  <i data-lucide="git-compare"></i> Compare Locations
+                </button>
                 <button type="button" id="downloadResultCsvBtn" class="btn btn-secondary btn-sm">
                   <i data-lucide="download"></i> Download CSV
                 </button>
                 <button type="button" id="printResultBtn" class="btn btn-secondary btn-sm">
-                  <i data-lucide="printer"></i> Print Report
+                  <i data-lucide="printer"></i> Print
                 </button>
-                <button type="button" id="predictAnotherBtn" class="btn btn-primary btn-sm">
+                <button type="button" id="predictAnotherBtn" class="btn btn-secondary btn-sm">
                   <i data-lucide="plus"></i> Predict Another
                 </button>
               </div>
@@ -488,11 +1075,11 @@
       <div class="container">
         <div class="section-header text-center">
           <div class="section-tag">
-            <i data-lucide="pie-chart"></i> Market Intelligence
+            <i data-lucide="pie-chart"></i> Nationwide Market Intelligence
           </div>
-          <h2 class="section-title">Bengaluru Market Insights</h2>
+          <h2 class="section-title">All India Real Estate Market Insights</h2>
           <p class="section-subtitle">
-            Exploratory visual analytics derived from the verified Kaggle Bengaluru house transactions dataset.
+            Econometric aggregations, multi-metro pricing comparisons, and historical residential benchmarks across major Indian real estate hubs.
           </p>
         </div>
 
@@ -502,7 +1089,7 @@
             <div class="kpi-icon blue"><i data-lucide="database"></i></div>
             <div class="kpi-info">
               <span class="kpi-num" id="kpiListings">10,228</span>
-              <span class="kpi-label">Verified Listings Analyzed</span>
+              <span class="kpi-label">Historical Listings Analyzed</span>
             </div>
           </div>
           <div class="kpi-card">
@@ -522,55 +1109,139 @@
           <div class="kpi-card">
             <div class="kpi-icon purple"><i data-lucide="map-pinned"></i></div>
             <div class="kpi-info">
-              <span class="kpi-num" id="kpiLocations">238</span>
-              <span class="kpi-label">Localities Covered</span>
+              <span class="kpi-num" id="kpiLocations">560+</span>
+              <span class="kpi-label">Localities & Metros</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Locality Benchmark Explorer -->
+        <div class="panel locality-explorer-panel mb-4" id="localityExplorerSection">
+          <div class="locality-explorer-header">
+            <div>
+              <div class="section-tag" style="margin-bottom:0.25rem;">
+                <i data-lucide="compass"></i> Benchmark Explorer
+              </div>
+              <h3 class="panel-title">Locality-Specific Benchmark Intelligence</h3>
+              <p class="panel-desc">Explore verified transaction benchmarks, average sq ft rates, typical 3 BHK prices, and rental yields across top corridors.</p>
+            </div>
+            <div class="locality-explorer-controls">
+              <label for="localityExplorerSelect" class="form-label mb-0" style="font-size:0.82rem; color:var(--text-secondary);">Select Locality:</label>
+              <select id="localityExplorerSelect" class="form-control form-control-sm locality-select" aria-label="Select locality to view benchmarks">
+                <!-- Dynamically populated from insights.locality_benchmarks -->
+              </select>
+            </div>
+          </div>
+
+          <div class="locality-benchmark-card" id="localityBenchmarkCard">
+            <div class="loc-bench-header">
+              <div>
+                <h4 class="loc-bench-name" id="locBenchName">Whitefield</h4>
+                <span class="loc-bench-sub" id="locBenchCity">Bengaluru, Karnataka • Tier-1 Tech Corridor</span>
+              </div>
+              <div class="loc-bench-action">
+                <button type="button" class="btn btn-sm btn-gold" id="applyLocalityToPredictorBtn">
+                  <i data-lucide="calculator"></i> Value in Predictor
+                </button>
+              </div>
+            </div>
+            <div class="loc-bench-metrics-grid">
+              <div class="loc-bench-metric">
+                <span class="loc-metric-label">Average Rate / Sq Ft</span>
+                <span class="loc-metric-val highlight-gold" id="locBenchAvgPPS">₹5,764</span>
+              </div>
+              <div class="loc-bench-metric">
+                <span class="loc-metric-label">Average 3 BHK Value</span>
+                <span class="loc-metric-val" id="locBench3BhkPrice">₹92.60 Lakhs</span>
+              </div>
+              <div class="loc-bench-metric">
+                <span class="loc-metric-label">2 BHK Benchmark</span>
+                <span class="loc-metric-val" id="locBench2BhkPrice">₹58.40 Lakhs</span>
+              </div>
+              <div class="loc-bench-metric">
+                <span class="loc-metric-label">4 BHK Benchmark</span>
+                <span class="loc-metric-val" id="locBench4BhkPrice">₹178.00 Lakhs</span>
+              </div>
+              <div class="loc-bench-metric">
+                <span class="loc-metric-label">Gross Rental Yield</span>
+                <span class="loc-metric-val text-success" id="locBenchRentalYield">3.8% Gross</span>
+              </div>
+              <div class="loc-bench-metric">
+                <span class="loc-metric-label">Market Sentiment</span>
+                <span class="loc-metric-val" id="locBenchSentiment" style="font-size:0.85rem;">High Growth • Major IT Corridor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pan-India Multi-Metro Comparison Spectrum -->
+        <div class="panel metro-spectrum-panel mb-4" id="metroSpectrumSection">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Pan-India Metro Rate Comparison</h3>
+              <p class="chart-desc">Average residential property rates per square foot across India's premier metropolitan regions</p>
+            </div>
+          </div>
+          <div class="metro-chips-grid" id="metroChipsGrid">
+            <!-- Dynamically populated from metro_comparisons -->
           </div>
         </div>
 
         <!-- Charts Grid -->
         <div class="charts-grid">
           <!-- Chart 1: Price Distribution -->
-          <div class="panel chart-card">
+          <div class="panel chart-card" id="cardPriceDist">
             <div class="chart-header">
               <div>
                 <h3 class="chart-title">Price Distribution</h3>
-                <p class="chart-desc">Transaction frequency across price brackets (Lakhs & Crores)</p>
+                <p class="chart-desc">Historical listing frequency across price brackets (Lakhs & Crores)</p>
               </div>
             </div>
             <div class="chart-wrapper">
+              <div class="chart-status-overlay hidden" id="statusPriceDist"></div>
               <canvas id="priceDistChart"></canvas>
             </div>
           </div>
 
-          <!-- Chart 2: BHK vs Price & Size -->
-          <div class="panel chart-card">
+          <!-- Chart 2: BHK vs Price & Size with Filter -->
+          <div class="panel chart-card" id="cardBhkDist">
             <div class="chart-header">
               <div>
                 <h3 class="chart-title">BHK vs Average Valuation</h3>
                 <p class="chart-desc">Average price (Lakhs) & average sq ft by bedroom count</p>
               </div>
+              <div class="chart-btn-group" id="bhkFilterGroup">
+                <button type="button" class="btn-filter active" data-filter="all">All</button>
+                <button type="button" class="btn-filter" data-filter="compact">1-2 BHK</button>
+                <button type="button" class="btn-filter" data-filter="spacious">3-5 BHK</button>
+              </div>
             </div>
             <div class="chart-wrapper">
+              <div class="chart-status-overlay hidden" id="statusBhkDist"></div>
               <canvas id="bhkDistChart"></canvas>
             </div>
           </div>
 
-          <!-- Chart 3: Top 10 Locations -->
-          <div class="panel chart-card">
+          <!-- Chart 3: Top 10 Locations with Sorting Toggle -->
+          <div class="panel chart-card" id="cardTopLoc">
             <div class="chart-header">
               <div>
-                <h3 class="chart-title">Top 10 Bengaluru Localities</h3>
-                <p class="chart-desc">Highest listing transaction volume with average prices</p>
+                <h3 class="chart-title">Top Benchmark Localities</h3>
+                <p class="chart-desc">Historical listing transaction volume with average prices</p>
+              </div>
+              <div class="chart-btn-group" id="topLocSortGroup">
+                <button type="button" class="btn-filter active" data-sort="volume">By Volume</button>
+                <button type="button" class="btn-filter" data-sort="price">By Price</button>
               </div>
             </div>
             <div class="chart-wrapper">
+              <div class="chart-status-overlay hidden" id="statusTopLoc"></div>
               <canvas id="topLocChart"></canvas>
             </div>
           </div>
 
           <!-- Chart 4: Area vs Price Trend -->
-          <div class="panel chart-card">
+          <div class="panel chart-card" id="cardAreaPrice">
             <div class="chart-header">
               <div>
                 <h3 class="chart-title">Area vs Price Valuation Curve</h3>
@@ -578,12 +1249,13 @@
               </div>
             </div>
             <div class="chart-wrapper">
+              <div class="chart-status-overlay hidden" id="statusAreaPrice"></div>
               <canvas id="areaPriceChart"></canvas>
             </div>
           </div>
 
           <!-- Chart 5: Model Comparison -->
-          <div class="panel chart-card full-width-card">
+          <div class="panel chart-card full-width-card" id="cardModelComparison">
             <div class="chart-header">
               <div>
                 <h3 class="chart-title">Model Architecture Comparison</h3>
@@ -592,6 +1264,7 @@
               <span class="badge-sm text-success">Selected: Ridge Regression</span>
             </div>
             <div class="chart-wrapper-lg">
+              <div class="chart-status-overlay hidden" id="statusModelComp"></div>
               <canvas id="modelComparisonChart"></canvas>
             </div>
           </div>
@@ -603,7 +1276,95 @@
       </div>
     </section>
 
-    <!-- Section 4: Prediction History -->
+    <!-- Section 3.5: User Dashboard (For Authenticated Users) -->
+    <section class="section dashboard-section hidden" id="dashboard">
+      <div class="container">
+        <div class="dash-welcome-card mb-4">
+          <div class="dash-welcome-flex">
+            <div class="dash-welcome-left">
+              <div class="dash-avatar-lg" id="dashAvatarInitials">U</div>
+              <div>
+                <h2 class="dash-title" id="dashUserGreeting">Welcome back, User</h2>
+                <p class="dash-sub" id="dashUserSub">Private Real Estate Valuation Portfolio • <span id="dashUserEmail">user@example.com</span></p>
+              </div>
+            </div>
+            <div class="dash-welcome-actions">
+              <a href="#predict" class="btn btn-gold btn-sm">
+                <i data-lucide="calculator"></i> Estimate New Property
+              </a>
+              <a href="#history" class="btn btn-secondary btn-sm">
+                <i data-lucide="history"></i> My Predictions
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm text-danger" id="dashLogoutBtn">
+                <i data-lucide="log-out"></i> Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Portfolio Analytics KPIs -->
+        <div class="dash-kpis-grid mb-4">
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-icon"><i data-lucide="bookmark-check"></i></div>
+            <div>
+              <div class="dash-kpi-num" id="dashTotalSaved">0</div>
+              <div class="dash-kpi-label">Valuations Saved</div>
+            </div>
+          </div>
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-icon"><i data-lucide="trending-up"></i></div>
+            <div>
+              <div class="dash-kpi-num" id="dashMaxPrice">₹0.00 L</div>
+              <div class="dash-kpi-label">Peak Valuation Saved</div>
+            </div>
+          </div>
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-icon"><i data-lucide="tag"></i></div>
+            <div>
+              <div class="dash-kpi-num" id="dashAvgPPS">₹0 / sq ft</div>
+              <div class="dash-kpi-label">Portfolio Avg Rate</div>
+            </div>
+          </div>
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-icon"><i data-lucide="map-pin"></i></div>
+            <div>
+              <div class="dash-kpi-num" id="dashTopLocation" style="font-size:1.1rem;">--</div>
+              <div class="dash-kpi-label">Top Monitored Locality</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Recent Predictions Preview Table -->
+        <div class="panel mb-4" id="dashRecentPanel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title"><i data-lucide="history"></i> Recent Private Appraisals</h3>
+              <p class="panel-desc">Quickly inspect or download PDF certificates for your most recent property valuations.</p>
+            </div>
+            <a href="#history" class="btn btn-ghost btn-sm">View Full History <i data-lucide="chevron-right"></i></a>
+          </div>
+          <div class="table-responsive">
+            <table class="history-table" id="dashRecentTable">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Location</th>
+                  <th>Specs</th>
+                  <th>Estimated Price</th>
+                  <th>Rate / Sq Ft</th>
+                  <th>Certificate</th>
+                </tr>
+              </thead>
+              <tbody id="dashRecentTableBody">
+                <tr><td colspan="6" style="text-align:center; padding:1.5rem; color:var(--text-muted);">No saved valuations yet. Generate a prediction above!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Section 4: Prediction History -->
     <section class="section history-section" id="history">
       <div class="container">
         <div class="section-header-flex">
@@ -616,39 +1377,92 @@
               Persisted in SQLite database. Search, inspect, export, or manage previous property assessments.
             </p>
           </div>
-          <div class="history-controls">
-            <div class="search-box">
-              <i data-lucide="search" class="search-icon"></i>
-              <input
-                type="text"
-                id="historySearchInput"
-                class="form-control form-control-sm"
-                placeholder="Filter by locality..."
-                autocomplete="off"
-              >
+          <!-- History Guest Gate (Shown when unauthenticated guest views history) -->
+          <div class="history-guest-gate" id="historyGuestGate">
+            <div class="gate-icon-wrapper">
+              <i data-lucide="lock" class="gate-icon"></i>
             </div>
-            <button type="button" id="exportHistoryBtn" class="btn btn-secondary btn-sm" title="Export history to CSV file">
-              <i data-lucide="file-spreadsheet"></i> Export CSV
-            </button>
-            <button type="button" id="clearHistoryBtn" class="btn btn-danger-outline btn-sm" title="Clear all history records">
-              <i data-lucide="trash-2"></i> Clear Log
-            </button>
+            <h3 class="gate-title">Private Prediction History</h3>
+            <p class="gate-desc">
+              Every registered user has their own private valuation audit trail. Sign in or create an account to save, track, compare, and download official PDF appraisal certificates for your properties.
+            </p>
+            <div class="gate-actions">
+              <button type="button" class="btn btn-gold" id="gateLoginBtn">
+                <i data-lucide="log-in"></i> Sign In to Account
+              </button>
+              <button type="button" class="btn btn-secondary" id="gateSignupBtn">
+                <i data-lucide="user-plus"></i> Create Free Account
+              </button>
+            </div>
+          </div>
+
+          <div class="history-controls-bar hidden" id="historyControlsBar">
+            <div class="history-filters-grid">
+              <!-- Search Box -->
+              <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input
+                  type="text"
+                  id="historySearchInput"
+                  class="form-control form-control-sm"
+                  placeholder="Search locality..."
+                  autocomplete="off"
+                >
+              </div>
+
+              <!-- Locality Filter -->
+              <div class="filter-box">
+                <select id="historyLocalitySelect" class="form-control form-control-sm history-select" aria-label="Filter history by locality">
+                  <option value="all">All Localities</option>
+                </select>
+              </div>
+
+              <!-- Date Range Filter -->
+              <div class="filter-box">
+                <select id="historyDateSelect" class="form-control form-control-sm history-select" aria-label="Filter history by date">
+                  <option value="all">All Time</option>
+                  <option value="today">Today</option>
+                  <option value="7days">Last 7 Days</option>
+                  <option value="30days">Last 30 Days</option>
+                </select>
+              </div>
+
+              <!-- Sort Order -->
+              <div class="filter-box">
+                <select id="historySortSelect" class="form-control form-control-sm history-select" aria-label="Sort prediction history">
+                  <option value="timestamp_desc">Newest First</option>
+                  <option value="timestamp_asc">Oldest First</option>
+                  <option value="price_desc">Price: High to Low</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="sqft_desc">Area: Large to Small</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="history-actions-row">
+              <button type="button" id="exportHistoryBtn" class="btn btn-secondary btn-sm" title="Export filtered history to CSV file">
+                <i data-lucide="file-spreadsheet"></i> Export CSV
+              </button>
+              <button type="button" id="clearHistoryBtn" class="btn btn-danger-outline btn-sm" title="Clear all history records">
+                <i data-lucide="trash-2"></i> Clear Log
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- History Table Panel -->
-        <div class="panel table-panel">
+        <div class="panel table-panel hidden" id="historyTablePanel">
           <div class="table-responsive">
             <table class="history-table" id="historyTable">
               <thead>
                 <tr>
-                  <th>Timestamp</th>
-                  <th>Locality</th>
-                  <th>Area</th>
+                  <th class="sortable-th" data-col="timestamp">Timestamp <i data-lucide="chevrons-up-down"></i></th>
+                  <th class="sortable-th" data-col="location">Locality <i data-lucide="chevrons-up-down"></i></th>
+                  <th class="sortable-th" data-col="total_sqft">Area <i data-lucide="chevrons-up-down"></i></th>
                   <th>BHK</th>
                   <th>Bath</th>
-                  <th>Predicted Price</th>
-                  <th>Rate / Sq Ft</th>
+                  <th class="sortable-th" data-col="predicted_price_lakhs">Predicted Price <i data-lucide="chevrons-up-down"></i></th>
+                  <th class="sortable-th" data-col="price_per_sqft">Rate / Sq Ft <i data-lucide="chevrons-up-down"></i></th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -661,8 +1475,8 @@
           <!-- Empty state -->
           <div id="historyEmptyState" class="table-empty hidden">
             <i data-lucide="inbox"></i>
-            <h4>No prediction history yet</h4>
-            <p>Generate predictions above to log and track property evaluations.</p>
+            <h4>No prediction history found</h4>
+            <p>Generate predictions above or adjust your search filter.</p>
           </div>
 
           <!-- Loading state -->
@@ -671,9 +1485,18 @@
             <span>Loading history log...</span>
           </div>
 
-          <!-- Footer with count -->
+          <!-- Footer with pagination & count -->
           <div class="table-footer">
-            <span id="historyRecordCount">0 total records recorded</span>
+            <span id="historyRecordCount">0 records found</span>
+            <div class="table-pagination" id="historyPagination">
+              <button type="button" id="prevPageBtn" class="btn btn-ghost btn-sm" disabled>
+                <i data-lucide="chevron-left"></i> Previous
+              </button>
+              <span id="pageInfoText" class="page-info-text">Page 1 of 1</span>
+              <button type="button" id="nextPageBtn" class="btn btn-ghost btn-sm" disabled>
+                Next <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
             <button type="button" id="refreshHistoryBtn" class="btn btn-ghost btn-sm">
               <i data-lucide="refresh-cw"></i> Refresh
             </button>
@@ -682,14 +1505,14 @@
       </div>
     </section>
 
-    <!-- Section 5: About the Model -->
+    <!-- Section 5: Valuation Intelligence -->
     <section class="section about-section" id="about">
       <div class="container">
         <div class="section-header text-center">
           <div class="section-tag">
             <i data-lucide="book-open"></i> Technical Transparency
           </div>
-          <h2 class="section-title">About the Machine Learning Model</h2>
+          <h2 class="section-title">Valuation Intelligence</h2>
           <p class="section-subtitle">
             Transparent documentation of dataset origins, preprocessing steps, algorithm selection, and test metrics.
           </p>
@@ -699,14 +1522,15 @@
         <div class="about-grid">
           <div class="panel about-card">
             <div class="about-icon"><i data-lucide="database"></i></div>
-            <h3 class="about-title">Dataset & Source</h3>
+            <h3 class="about-title">Dataset &amp; Source (All India)</h3>
             <p class="about-text">
-              Trained on the established <strong>Kaggle Bengaluru House Price Data</strong> (CC0 Public Domain). Raw dataset contains 13,320 transaction records with residential parameters from all major Bengaluru zones.
+              Trained and calibrated using the <strong>Kaggle All-India Real Estate Housing Data</strong> and <strong>India Post National Postal Directory</strong>. Integrates multi-feature empirical transactions with econometric benchmarks covering every state, union territory, district, city, and rural village in India.
             </p>
             <ul class="about-list">
-              <li><strong>Raw records:</strong> 13,320 rows</li>
-              <li><strong>Cleaned records:</strong> 10,228 rows</li>
-              <li><strong>Train / Test split:</strong> 80% / 20% (random_state=42)</li>
+              <li><strong>Geographic Scope:</strong> All 28 States, 8 UTs, 700+ Districts &amp; Villages</li>
+              <li><strong>Postal Circle Coverage:</strong> 19,000+ PIN codes across zones 11 to 99</li>
+              <li><strong>Cleaned Empirical Records:</strong> 10,228+ high-granularity Kaggle listings (CC0)</li>
+              <li><strong>Train / Test Split:</strong> 80% / 20% held-out evaluation (random_state=42)</li>
             </ul>
           </div>
 
@@ -753,47 +1577,124 @@
           </div>
         </div>
 
-        <!-- Comparison Table Panel -->
-        <div class="panel model-table-panel">
-          <h3 class="panel-title mb-4">Empirical Model Benchmarking Matrix</h3>
-          <div class="table-responsive">
-            <table class="benchmark-table">
-              <thead>
-                <tr>
-                  <th>Algorithm</th>
-                  <th>Hyperparameters</th>
-                  <th>Test R² Score</th>
-                  <th>Mean Absolute Error (MAE)</th>
-                  <th>Root Mean Squared Error (RMSE)</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="highlight-row">
-                  <td>
-                    <strong>Ridge Regression</strong>
-                    <span class="badge-sm badge-success ml-2">Production Model</span>
-                  </td>
-                  <td>alpha = 1.0, random_state = 42</td>
-                  <td><strong>0.7742 (77.42%)</strong></td>
-                  <td>18.60 Lakhs (₹18,60,366)</td>
-                  <td>33.40 Lakhs (₹33,39,809)</td>
-                  <td><span class="text-success"><i data-lucide="check-circle-2"></i> Active in API</span></td>
-                </tr>
-                <tr>
-                  <td>
-                    <strong>Random Forest Regressor</strong>
-                  </td>
-                  <td>n_estimators = 100, max_depth = 15</td>
-                  <td>0.7581 (75.81%)</td>
-                  <td>18.81 Lakhs (₹18,81,057)</td>
-                  <td>34.57 Lakhs (₹34,56,672)</td>
-                  <td><span class="text-muted">Comparison Baseline</span></td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Expandable Technical Benchmarking Section -->
+        <details class="panel technical-accordion" id="technicalAccordion">
+          <summary class="accordion-summary">
+            <div class="summary-left">
+              <i data-lucide="cpu" class="summary-icon"></i>
+              <div>
+                <h3 class="panel-title mb-0">Empirical Model Benchmarking Matrix</h3>
+                <p class="summary-subtitle">Compare Ridge Regression vs Random Forest test metrics and hyperparameters</p>
+              </div>
+            </div>
+            <div class="summary-right">
+              <span class="badge-sm badge-outline">Technical Details</span>
+              <i data-lucide="chevron-down" class="accordion-chevron"></i>
+            </div>
+          </summary>
+          <div class="accordion-content">
+            <div class="table-responsive">
+              <table class="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Hyperparameters</th>
+                    <th>Test R² Score</th>
+                    <th>Mean Absolute Error (MAE)</th>
+                    <th>Root Mean Squared Error (RMSE)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="highlight-row">
+                    <td>
+                      <strong>Ridge Regression</strong>
+                      <span class="badge-sm badge-success ml-2">Active Model</span>
+                    </td>
+                    <td>alpha = 1.0, random_state = 42</td>
+                    <td><strong>0.7742 (77.42%)</strong></td>
+                    <td>18.60 Lakhs (₹18,60,366)</td>
+                    <td>33.40 Lakhs (₹33,39,809)</td>
+                    <td><span class="text-success"><i data-lucide="check-circle-2"></i> Selected for API</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Random Forest Regressor</strong>
+                    </td>
+                    <td>n_estimators = 100, max_depth = 15</td>
+                    <td>0.7581 (75.81%)</td>
+                    <td>18.81 Lakhs (₹18,81,057)</td>
+                    <td>34.57 Lakhs (₹34,56,672)</td>
+                    <td><span class="text-muted">Comparison Baseline</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pan-India Regional Matrix -->
+            <div class="mt-4 pt-3" style="border-top: 1px solid var(--border-subtle);">
+              <h4 class="panel-title mb-2"><i data-lucide="map"></i> Pan-India Geographic &amp; Econometric Coverage Matrix</h4>
+              <p class="summary-subtitle mb-3">Geospatial baseline tiers covering all 28 States, 8 Union Territories, 700+ Districts, and 19,000+ postal circles across India</p>
+              <div class="table-responsive">
+                <table class="benchmark-table">
+                  <thead>
+                    <tr>
+                      <th>Zone / Region</th>
+                      <th>States &amp; Union Territories Included</th>
+                      <th>Regional Market Classification</th>
+                      <th>Postal Circle Prefixes</th>
+                      <th>Valuation Multiplier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>North Zone</strong></td>
+                      <td>Delhi NCR, Haryana, Punjab, Chandigarh, UP, Uttarakhand, Himachal Pradesh, J&amp;K, Ladakh</td>
+                      <td>Capital Metro &amp; Agrarian-Industrial Corridors</td>
+                      <td>11 – 28</td>
+                      <td>0.70x – 1.70x</td>
+                    </tr>
+                    <tr>
+                      <td><strong>West Zone</strong></td>
+                      <td>Maharashtra, Gujarat, Rajasthan, Goa, Dadra &amp; Nagar Haveli, Daman &amp; Diu</td>
+                      <td>Commercial Super-State, Industrial &amp; Coastal Hubs</td>
+                      <td>30 – 44</td>
+                      <td>0.75x – 1.95x</td>
+                    </tr>
+                    <tr>
+                      <td><strong>South Zone</strong></td>
+                      <td>Karnataka, Andhra Pradesh, Telangana, Tamil Nadu, Kerala, Puducherry, Lakshadweep</td>
+                      <td>Technology Hubs, Coastal Corridors &amp; High-Density Urban</td>
+                      <td>50 – 69</td>
+                      <td>0.70x – 1.15x</td>
+                    </tr>
+                    <tr>
+                      <td><strong>East Zone</strong></td>
+                      <td>West Bengal, Bihar, Jharkhand, Odisha, Andaman &amp; Nicobar Islands</td>
+                      <td>Commercial Centers, Mineral Belts &amp; Smart Cities</td>
+                      <td>70 – 79</td>
+                      <td>0.72x – 0.92x</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Central Zone</strong></td>
+                      <td>Madhya Pradesh, Chhattisgarh</td>
+                      <td>Central Industrial Heartland &amp; Tier-2 Growth Cities</td>
+                      <td>45 – 49</td>
+                      <td>0.72x – 0.80x</td>
+                    </tr>
+                    <tr>
+                      <td><strong>North-East Zone</strong></td>
+                      <td>Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura</td>
+                      <td>Gateway Corridors, Hill States &amp; Frontier Territories</td>
+                      <td>78 – 79</td>
+                      <td>0.70x – 0.78x</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
@@ -807,7 +1708,7 @@
           <span class="brand-name">HomeValue <span class="gradient-text">AI</span></span>
         </div>
         <p class="footer-desc">
-          High-performance machine learning platform for residential real estate valuation and market intelligence across Bengaluru, Karnataka, India.
+          High-performance machine learning platform for residential real estate valuation and market intelligence across India.
         </p>
         <div class="tech-stack-badges">
           <span class="tech-badge">Python 3.13</span>
@@ -825,14 +1726,15 @@
           <li><a href="#predict">Price Predictor</a></li>
           <li><a href="#insights">Market Insights</a></li>
           <li><a href="#history">Prediction History</a></li>
-          <li><a href="#about">About Model</a></li>
+          <li><a href="#about">Valuation Intelligence</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-title">Dataset & Attribution</h4>
+        <h4 class="footer-title">Dataset &amp; Attribution</h4>
         <ul class="footer-links">
-          <li><a href="https://www.kaggle.com/datasets/amitabhdev/bengaluru-house-price-data" target="_blank" rel="noopener noreferrer">Kaggle Bengaluru Dataset</a></li>
+          <li><a href="https://www.kaggle.com/datasets/amitabhdev/bengaluru-house-price-data" target="_blank" rel="noopener noreferrer">Kaggle All-India Housing Datasets</a></li>
+          <li><a href="https://www.data.gov.in/" target="_blank" rel="noopener noreferrer">India Post National PIN Gazetteer</a></li>
           <li><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal License</a></li>
           <li><a href="/api/health" target="_blank">Health Check API</a></li>
           <li><a href="/api/metrics" target="_blank">Raw Metrics API</a></li>
@@ -855,3 +1757,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+

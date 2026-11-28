@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard — HomeValue AI Valuation Portfolio</title>
+  <meta name="description" content="View your personal real estate valuation portfolio, recent property predictions, and official PDF certificates.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-header-banner {
+      background: var(--panel-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2.25rem 0;
+      margin-bottom: 2rem;
+    }
+    .dash-banner-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .dash-user-welcome {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .dash-avatar-lg {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, #0B192C 100%);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(197, 168, 128, 0.25);
+    }
+    .dash-greeting {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+    .dash-subtext {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .dash-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .dash-kpis-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 992px) {
+      .dash-kpis-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 540px) {
+      .dash-kpis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dash-kpi-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+    .dash-kpi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-gold-light);
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+    .dash-kpi-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .dash-kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .dash-main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 992px) {
+      .dash-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dash-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .dash-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .dash-panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .profile-info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .profile-info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+    .profile-info-label {
+      color: var(--text-muted);
+    }
+    .profile-info-val {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="nav-container">
+      <a href="/" class="brand" aria-label="HomeValue AI Home">
+        <img src="assets/logo.svg" alt="HomeValue AI Logo" class="brand-logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HomeValue <span class="gradient-text">AI</span></span>
+          <span class="brand-tag">User Dashboard</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#predict" class="nav-link">Estimate Value</a>
+        <a href="/#insights" class="nav-link">Market Insights</a>
+        <a href="/#history" class="nav-link">My Predictions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon theme-btn" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <button type="button" id="logoutBtnTop" class="btn btn-sm btn-ghost text-danger">
+          <i data-lucide="log-out"></i> Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Executive Banner -->
+    <section class="dashboard-header-banner">
+      <div class="container dash-banner-inner">
+        <div class="dash-user-welcome">
+          <div class="dash-avatar-lg" id="userAvatarInitials">--</div>
+          <div>
+            <h1 class="dash-greeting" id="userGreeting">Welcome back, User</h1>
+            <p class="dash-subtext" id="userSubtext">Private Valuation Account • <span id="userEmailSpan">Loading...</span></p>
+          </div>
+        </div>
+
+        <div class="dash-actions-group">
+          <a href="/#predict" class="btn btn-gold btn-sm">
+            <i data-lucide="calculator"></i> Estimate New Property
+          </a>
+          <a href="/#history" class="btn btn-secondary btn-sm">
+            <i data-lucide="history"></i> View Full History
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Executive KPI Cards Grid -->
+      <div class="dash-kpis-grid">
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-icon"><i data-lucide="bookmark-check"></i></div>
+          <div>
+            <div class="dash-kpi-num" id="kpiTotalSaved">0</div>
+            <div class="dash-kpi-label">Valuations Saved</div>
+          </div>
+        </div>
+
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-icon"><i data-lucide="trending-up"></i></div>
+          <div>
+            <div class="dash-kpi-num" id="kpiMaxValuation">₹0.00 L</div>
+            <div class="dash-kpi-label">Peak Property Valuation</div>
+          </div>
+        </div>
+
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-icon"><i data-lucide="tag"></i></div>
+          <div>
+            <div class="dash-kpi-num" id="kpiAvgRate">₹0 / sq ft</div>
+            <div class="dash-kpi-label">Portfolio Average Rate</div>
+          </div>
+        </div>
+
+        <div class="dash-kpi-card">
+          <div class="dash-kpi-icon"><i data-lucide="map-pin"></i></div>
+          <div>
+            <div class="dash-kpi-num" id="kpiTopLoc" style="font-size:1.05rem;">--</div>
+            <div class="dash-kpi-label">Top Monitored Locality</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dash-main-grid">
+        <!-- Recent Valuations Panel -->
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <h2 class="dash-panel-title">
+              <i data-lucide="history"></i> Recent Property Appraisals
+            </h2>
+            <a href="/#history" class="btn btn-ghost btn-sm" style="font-size:0.82rem;">
+              See All Records <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="history-table" id="recentTable">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Location</th>
+                  <th>Specifications</th>
+                  <th>Predicted Value</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentTableBody">
+                <tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading recent appraisals...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Account Profile & Security Panel -->
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <h2 class="dash-panel-title">
+              <i data-lucide="shield-check"></i> Account Profile
+            </h2>
+            <span class="badge-gold">Verified</span>
+          </div>
+
+          <ul class="profile-info-list mb-4">
+            <li class="profile-info-item">
+              <span class="profile-info-label">Full Name</span>
+              <span class="profile-info-val" id="profName">--</span>
+            </li>
+            <li class="profile-info-item">
+              <span class="profile-info-label">Email Address</span>
+              <span class="profile-info-val" id="profEmail">--</span>
+            </li>
+            <li class="profile-info-item">
+              <span class="profile-info-label">Member Since</span>
+              <span class="profile-info-val" id="profCreated">--</span>
+            </li>
+            <li class="profile-info-item">
+              <span class="profile-info-label">Access Tier</span>
+              <span class="profile-info-val text-success">Personal Valuation</span>
+            </li>
+            <li class="profile-info-item">
+              <span class="profile-info-label">Privacy Model</span>
+              <span class="profile-info-val">Multi-Tenant Isolated</span>
+            </li>
+          </ul>
+
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <a href="/#history" class="btn btn-secondary btn-block">
+              <i data-lucide="file-spreadsheet"></i> Export My Records (CSV)
+            </a>
+            <button type="button" class="btn btn-danger-outline btn-block" id="logoutBtnMain">
+              <i data-lucide="log-out"></i> Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-container text-center">
+      <p class="footer-copyright">
+        © 2026 HomeValue AI. Professional Indian Property Valuation Platform.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+
+    // Theme setup
+    const currentTheme = localStorage.getItem("homevalue_theme") || "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("homevalue_theme", nextTheme);
+    });
+
+    // Helper: Escape HTML
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Load Dashboard Data
+    async function loadDashboard() {
+      try {
+        const token = localStorage.getItem("homevalue_token");
+        const headers = token ? { "Authorization": `Bearer ${token}` } : {};
+        const res = await fetch("/api/user/dashboard", { headers });
+        if (res.status === 401) {
+          window.location.href = "/login?redirect=/dashboard";
+          return;
+        }
+        const data = await res.json();
+        if (!data.success || !data.user) {
+          window.location.href = "/login";
+          return;
+        }
+
+        const user = data.user;
+        const stats = data.stats || {};
+
+        // Update User info
+        document.getElementById("userGreeting").textContent = `Welcome back, ${user.full_name}`;
+        document.getElementById("userEmailSpan").textContent = user.email;
+        document.getElementById("profName").textContent = user.full_name;
+        document.getElementById("profEmail").textContent = user.email;
+
+        const initials = user.full_name
+          .split(" ")
+          .map(n => n[0])
+          .join("")
+          .toUpperCase()
+          .slice(0, 2);
+        document.getElementById("userAvatarInitials").textContent = initials || "U";
+
+        if (user.created_at) {
+          const d = new Date(user.created_at);
+          document.getElementById("profCreated").textContent = d.toLocaleDateString("en-IN", {
+            month: "short",
+            year: "numeric",
+          });
+        }
+
+        // Update KPIs
+        document.getElementById("kpiTotalSaved").textContent = stats.total_predictions || 0;
+        document.getElementById("kpiMaxValuation").textContent = `₹${Number(stats.max_price_lakhs || 0).toFixed(2)} L`;
+        document.getElementById("kpiAvgRate").textContent = `₹${Number(stats.avg_pps || 0).toLocaleString("en-IN")} / sq ft`;
+        document.getElementById("kpiTopLoc").textContent = stats.top_location || "None yet";
+
+        // Render Recent Table
+        const tbody = document.getElementById("recentTableBody");
+        const recents = stats.recent_predictions || [];
+        if (!recents.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">
+                <i data-lucide="sparkles" style="width:24px; height:24px; margin-bottom:0.5rem; display:block; margin-inline:auto; color:var(--accent-gold);"></i>
+                No property valuations saved yet.<br>
+                <a href="/#predict" class="btn btn-sm btn-gold mt-2">Generate Your First Valuation</a>
+              </td>
+            </tr>
+          `;
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
+
+        tbody.innerHTML = recents.map(r => {
+          const d = new Date(r.timestamp).toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+          });
+          const propMode = r.property_type === "land" ? "Site / Plot" : `${r.bhk} BHK • ${r.bath} Bath`;
+          return `
+            <tr>
+              <td><small>${d}</small></td>
+              <td><strong>${escapeHtml(r.location)}</strong></td>
+              <td><small>${Number(r.total_sqft).toLocaleString("en-IN")} sq ft • ${propMode}</small></td>
+              <td><strong style="color:var(--accent-gold);">₹${Number(r.predicted_price_lakhs).toFixed(2)} L</strong></td>
+              <td>
+                <div class="table-actions">
+                  <a href="/api/history/${r.id}/pdf" target="_blank" class="btn-table-action pdf-btn" title="Download Official PDF Certificate">
+                    <i data-lucide="file-down"></i>
+                  </a>
+                  <a href="/#history" class="btn-table-action view-btn" title="View Full History">
+                    <i data-lucide="arrow-up-right"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        if (window.lucide) window.lucide.createIcons();
+      } catch (err) {
+        console.error("Dashboard fetch error:", err);
+      }
+    }
+
+    // Logout function
+    async function logout() {
+      try {
+        const token = localStorage.getItem("homevalue_token");
+        const headers = token ? { "Authorization": `Bearer ${token}` } : {};
+        await fetch("/api/auth/logout", { method: "POST", headers });
+        localStorage.removeItem("homevalue_token");
+        localStorage.removeItem("homevalue_user");
+        window.location.href = "/";
+      } catch (err) {
+        window.location.href = "/";
+      }
+    }
+
+    document.getElementById("logoutBtnTop").addEventListener("click", logout);
+    document.getElementById("logoutBtnMain").addEventListener("click", logout);
+
+    loadDashboard();
+  </script>
+</body>
+</html>

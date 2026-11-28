@@ -1,0 +1,1011 @@
+{
+  "1st Block Jayanagar": {
+    "lat": 12.9405,
+    "lng": 77.5855
+  },
+  "1st Block Koramangala": {
+    "lat": 12.934,
+    "lng": 77.628
+  },
+  "1st Phase JP Nagar": {
+    "lat": 12.912,
+    "lng": 77.589
+  },
+  "2nd Phase Judicial Layout": {
+    "lat": 13.085,
+    "lng": 77.575
+  },
+  "5th Phase JP Nagar": {
+    "lat": 12.908,
+    "lng": 77.591
+  },
+  "6th Phase JP Nagar": {
+    "lat": 12.905,
+    "lng": 77.584
+  },
+  "7th Phase JP Nagar": {
+    "lat": 12.895,
+    "lng": 77.58
+  },
+  "8th Phase JP Nagar": {
+    "lat": 12.885,
+    "lng": 77.575
+  },
+  "9th Phase JP Nagar": {
+    "lat": 12.875,
+    "lng": 77.57
+  },
+  "AECS Layout": {
+    "lat": 12.9647,
+    "lng": 77.7175
+  },
+  "Abbigere": {
+    "lat": 13.0751,
+    "lng": 77.5251
+  },
+  "Akshaya Nagar": {
+    "lat": 12.8722,
+    "lng": 77.6189
+  },
+  "Ambalipura": {
+    "lat": 12.9231,
+    "lng": 77.671
+  },
+  "Ambedkar Nagar": {
+    "lat": 12.9734,
+    "lng": 77.7412
+  },
+  "Amruthahalli": {
+    "lat": 13.0652,
+    "lng": 77.6012
+  },
+  "Anandapura": {
+    "lat": 13.0282,
+    "lng": 77.6951
+  },
+  "Ananth Nagar": {
+    "lat": 12.8351,
+    "lng": 77.6782
+  },
+  "Anekal": {
+    "lat": 12.7107,
+    "lng": 77.6974
+  },
+  "Anjanapura": {
+    "lat": 12.8551,
+    "lng": 77.5582
+  },
+  "Ardendale": {
+    "lat": 12.9782,
+    "lng": 77.7451
+  },
+  "Arekere": {
+    "lat": 12.8872,
+    "lng": 77.594
+  },
+  "Attibele": {
+    "lat": 12.7783,
+    "lng": 77.7712
+  },
+  "BEML Layout": {
+    "lat": 12.9701,
+    "lng": 77.7112
+  },
+  "BTM 2nd Stage": {
+    "lat": 12.913,
+    "lng": 77.612
+  },
+  "BTM Layout": {
+    "lat": 12.9166,
+    "lng": 77.6101
+  },
+  "Babusapalaya": {
+    "lat": 13.0282,
+    "lng": 77.6512
+  },
+  "Badavala Nagar": {
+    "lat": 13.0012,
+    "lng": 77.6251
+  },
+  "Balagere": {
+    "lat": 12.9421,
+    "lng": 77.7251
+  },
+  "Banashankari": {
+    "lat": 12.9255,
+    "lng": 77.5468
+  },
+  "Banashankari Stage II": {
+    "lat": 12.928,
+    "lng": 77.55
+  },
+  "Banashankari Stage III": {
+    "lat": 12.923,
+    "lng": 77.544
+  },
+  "Banashankari Stage V": {
+    "lat": 12.915,
+    "lng": 77.538
+  },
+  "Banashankari Stage VI": {
+    "lat": 12.905,
+    "lng": 77.53
+  },
+  "Banaswadi": {
+    "lat": 13.0142,
+    "lng": 77.6519
+  },
+  "Bannerghatta": {
+    "lat": 12.8,
+    "lng": 77.58
+  },
+  "Bannerghatta Road": {
+    "lat": 12.8878,
+    "lng": 77.597
+  },
+  "Basapura": {
+    "lat": 12.8651,
+    "lng": 77.6451
+  },
+  "Basavangudi": {
+    "lat": 12.9406,
+    "lng": 77.5738
+  },
+  "Basaveshwara Nagar": {
+    "lat": 12.9882,
+    "lng": 77.5382
+  },
+  "Battarahalli": {
+    "lat": 13.0251,
+    "lng": 77.7051
+  },
+  "Begur": {
+    "lat": 12.8797,
+    "lng": 77.6277
+  },
+  "Begur Road": {
+    "lat": 12.883,
+    "lng": 77.624
+  },
+  "Bellandur": {
+    "lat": 12.9304,
+    "lng": 77.6784
+  },
+  "Benson Town": {
+    "lat": 12.9982,
+    "lng": 77.6051
+  },
+  "Bharathi Nagar": {
+    "lat": 13.0451,
+    "lng": 77.6412
+  },
+  "Bhoganhalli": {
+    "lat": 12.9282,
+    "lng": 77.6982
+  },
+  "Billekahalli": {
+    "lat": 12.8982,
+    "lng": 77.6051
+  },
+  "Binny Pete": {
+    "lat": 12.9682,
+    "lng": 77.5582
+  },
+  "Bisuvanahalli": {
+    "lat": 13.2051,
+    "lng": 77.7151
+  },
+  "Bommanahalli": {
+    "lat": 12.9089,
+    "lng": 77.6244
+  },
+  "Bommasandra": {
+    "lat": 12.8182,
+    "lng": 77.6842
+  },
+  "Bommasandra Industrial Area": {
+    "lat": 12.8151,
+    "lng": 77.6912
+  },
+  "Bommenahalli": {
+    "lat": 13.0782,
+    "lng": 77.6451
+  },
+  "Brookefield": {
+    "lat": 12.9653,
+    "lng": 77.7181
+  },
+  "Budigere": {
+    "lat": 13.1182,
+    "lng": 77.7451
+  },
+  "CV Raman Nagar": {
+    "lat": 12.9855,
+    "lng": 77.6639
+  },
+  "Chamrajpet": {
+    "lat": 12.9587,
+    "lng": 77.5684
+  },
+  "Chandapura": {
+    "lat": 12.7932,
+    "lng": 77.7011
+  },
+  "Channasandra": {
+    "lat": 13.0084,
+    "lng": 77.7554
+  },
+  "Chikka Tirupathi": {
+    "lat": 12.8851,
+    "lng": 77.8651
+  },
+  "Chikkabanavar": {
+    "lat": 13.0851,
+    "lng": 77.5101
+  },
+  "Chikkabanavara": {
+    "lat": 13.0851,
+    "lng": 77.5101
+  },
+  "Chikkalasandra": {
+    "lat": 12.9151,
+    "lng": 77.5451
+  },
+  "Choodasandra": {
+    "lat": 12.8751,
+    "lng": 77.6782
+  },
+  "Cooke Town": {
+    "lat": 13.0051,
+    "lng": 77.6212
+  },
+  "Cox Town": {
+    "lat": 12.9951,
+    "lng": 77.6251
+  },
+  "Cunningham Road": {
+    "lat": 12.9868,
+    "lng": 77.5978
+  },
+  "Dairy Circle": {
+    "lat": 12.9372,
+    "lng": 77.5991
+  },
+  "Dasanapura": {
+    "lat": 13.0851,
+    "lng": 77.4451
+  },
+  "Dasarahalli": {
+    "lat": 13.0451,
+    "lng": 77.5121
+  },
+  "Devanahalli": {
+    "lat": 13.2482,
+    "lng": 77.7121
+  },
+  "Devarachikkanahalli": {
+    "lat": 12.8812,
+    "lng": 77.6151
+  },
+  "Dodda Nekkundi": {
+    "lat": 12.9712,
+    "lng": 77.6982
+  },
+  "Doddaballapur": {
+    "lat": 13.2982,
+    "lng": 77.5382
+  },
+  "Doddakallasandra": {
+    "lat": 12.8841,
+    "lng": 77.5539
+  },
+  "Doddathoguru": {
+    "lat": 12.8451,
+    "lng": 77.6551
+  },
+  "Dodsworth Layout": {
+    "lat": 12.9752,
+    "lng": 77.7495
+  },
+  "Domlur": {
+    "lat": 12.9609,
+    "lng": 77.6387
+  },
+  "Dommasandra": {
+    "lat": 12.8782,
+    "lng": 77.7582
+  },
+  "EPIP Zone": {
+    "lat": 12.9782,
+    "lng": 77.7282
+  },
+  "Electronic City": {
+    "lat": 12.8452,
+    "lng": 77.6602
+  },
+  "Electronic City Phase II": {
+    "lat": 12.84,
+    "lng": 77.675
+  },
+  "Electronics City Phase 1": {
+    "lat": 12.85,
+    "lng": 77.665
+  },
+  "Frazer Town": {
+    "lat": 12.9968,
+    "lng": 77.6131
+  },
+  "GM Palaya": {
+    "lat": 12.9812,
+    "lng": 77.6682
+  },
+  "Garudachar Palya": {
+    "lat": 12.9901,
+    "lng": 77.7051
+  },
+  "Giri Nagar": {
+    "lat": 12.9351,
+    "lng": 77.5421
+  },
+  "Gollarapalya Hosahalli": {
+    "lat": 12.9651,
+    "lng": 77.4782
+  },
+  "Gottigere": {
+    "lat": 12.8569,
+    "lng": 77.5878
+  },
+  "Green Glen Layout": {
+    "lat": 12.9282,
+    "lng": 77.6712
+  },
+  "Gubbalala": {
+    "lat": 12.8851,
+    "lng": 77.5412
+  },
+  "Gunjur": {
+    "lat": 12.9151,
+    "lng": 77.7412
+  },
+  "Gunjur Palya": {
+    "lat": 12.9122,
+    "lng": 77.7451
+  },
+  "HAL 2nd Stage": {
+    "lat": 12.9654,
+    "lng": 77.6492
+  },
+  "HBR Layout": {
+    "lat": 13.0251,
+    "lng": 77.6312
+  },
+  "HRBR Layout": {
+    "lat": 13.0212,
+    "lng": 77.6451
+  },
+  "HSR Layout": {
+    "lat": 12.9121,
+    "lng": 77.6446
+  },
+  "Haralur Road": {
+    "lat": 12.9126,
+    "lng": 77.6685
+  },
+  "Harlur": {
+    "lat": 12.9126,
+    "lng": 77.6685
+  },
+  "Hebbal": {
+    "lat": 13.0358,
+    "lng": 77.597
+  },
+  "Hebbal Kempapura": {
+    "lat": 13.0482,
+    "lng": 77.5982
+  },
+  "Hegde Nagar": {
+    "lat": 13.0712,
+    "lng": 77.6312
+  },
+  "Hennur": {
+    "lat": 13.0359,
+    "lng": 77.6431
+  },
+  "Hennur Road": {
+    "lat": 13.045,
+    "lng": 77.648
+  },
+  "Hoodi": {
+    "lat": 12.9918,
+    "lng": 77.7161
+  },
+  "Horamavu Agara": {
+    "lat": 13.0412,
+    "lng": 77.6651
+  },
+  "Horamavu Banaswadi": {
+    "lat": 13.0282,
+    "lng": 77.6582
+  },
+  "Hormavu": {
+    "lat": 13.0336,
+    "lng": 77.6593
+  },
+  "Hosa Road": {
+    "lat": 12.8751,
+    "lng": 77.6612
+  },
+  "Hosakerehalli": {
+    "lat": 12.9221,
+    "lng": 77.5351
+  },
+  "Hoskote": {
+    "lat": 13.0712,
+    "lng": 77.7981
+  },
+  "Hosur Road": {
+    "lat": 12.8751,
+    "lng": 77.6451
+  },
+  "Hulimavu": {
+    "lat": 12.8819,
+    "lng": 77.5982
+  },
+  "ISRO Layout": {
+    "lat": 12.8982,
+    "lng": 77.5682
+  },
+  "ITPL": {
+    "lat": 12.9866,
+    "lng": 77.7302
+  },
+  "Iblur Village": {
+    "lat": 12.9251,
+    "lng": 77.6712
+  },
+  "Indira Nagar": {
+    "lat": 12.9784,
+    "lng": 77.6408
+  },
+  "JP Nagar": {
+    "lat": 12.9063,
+    "lng": 77.5857
+  },
+  "Jakkur": {
+    "lat": 13.0782,
+    "lng": 77.6082
+  },
+  "Jalahalli": {
+    "lat": 13.0451,
+    "lng": 77.5351
+  },
+  "Jalahalli East": {
+    "lat": 13.0551,
+    "lng": 77.5451
+  },
+  "Jigani": {
+    "lat": 12.7842,
+    "lng": 77.6391
+  },
+  "Judicial Layout": {
+    "lat": 13.085,
+    "lng": 77.575
+  },
+  "KR Puram": {
+    "lat": 13.0075,
+    "lng": 77.6959
+  },
+  "Kadubeesanahalli": {
+    "lat": 12.9382,
+    "lng": 77.6982
+  },
+  "Kadugodi": {
+    "lat": 12.9984,
+    "lng": 77.761
+  },
+  "Kaggadasapura": {
+    "lat": 12.9812,
+    "lng": 77.6782
+  },
+  "Kaggalipura": {
+    "lat": 12.8121,
+    "lng": 77.5051
+  },
+  "Kaikondrahalli": {
+    "lat": 12.9151,
+    "lng": 77.6812
+  },
+  "Kalena Agrahara": {
+    "lat": 12.8682,
+    "lng": 77.5912
+  },
+  "Kalkere": {
+    "lat": 13.0381,
+    "lng": 77.6712
+  },
+  "Kalyan Nagar": {
+    "lat": 13.0221,
+    "lng": 77.6403
+  },
+  "Kalyan nagar": {
+    "lat": 13.0221,
+    "lng": 77.6403
+  },
+  "Kambipura": {
+    "lat": 12.8851,
+    "lng": 77.4651
+  },
+  "Kammanahalli": {
+    "lat": 13.0094,
+    "lng": 77.6377
+  },
+  "Kammasandra": {
+    "lat": 12.8251,
+    "lng": 77.6812
+  },
+  "Kanakapura": {
+    "lat": 12.5451,
+    "rotate": 0,
+    "lng": 77.4182
+  },
+  "Kanakpura Road": {
+    "lat": 12.8711,
+    "lng": 77.5451
+  },
+  "Kannamangala": {
+    "lat": 13.0251,
+    "lng": 77.7654
+  },
+  "Karuna Nagar": {
+    "lat": 13.0082,
+    "lng": 77.6412
+  },
+  "Kasavanhalli": {
+    "lat": 12.9097,
+    "lng": 77.678
+  },
+  "Kasavanahalli": {
+    "lat": 12.9097,
+    "lng": 77.678
+  },
+  "Kasturi Nagar": {
+    "lat": 13.0078,
+    "lng": 77.6612
+  },
+  "Kathriguppe": {
+    "lat": 12.9251,
+    "lng": 77.5512
+  },
+  "Kaval Byrasandra": {
+    "lat": 13.0182,
+    "lng": 77.6082
+  },
+  "Kenchenahalli": {
+    "lat": 12.9182,
+    "lng": 77.5112
+  },
+  "Kengeri": {
+    "lat": 12.9177,
+    "lng": 77.4838
+  },
+  "Kengeri Satellite Town": {
+    "lat": 12.9151,
+    "lng": 77.4812
+  },
+  "Kereguddadahalli": {
+    "lat": 13.0812,
+    "lng": 77.5182
+  },
+  "Kodichikkanahalli": {
+    "lat": 12.8912,
+    "lng": 77.6212
+  },
+  "Kodigehaali": {
+    "lat": 13.0612,
+    "lng": 77.5851
+  },
+  "Kodigehalli": {
+    "lat": 13.0612,
+    "lng": 77.5851
+  },
+  "Kodihalli": {
+    "lat": 12.9628,
+    "lng": 77.6497
+  },
+  "Kogilu": {
+    "lat": 13.1151,
+    "lng": 77.6182
+  },
+  "Konanakunte": {
+    "lat": 12.8851,
+    "lng": 77.5682
+  },
+  "Koramangala": {
+    "lat": 12.9352,
+    "lng": 77.6245
+  },
+  "Kothannur": {
+    "lat": 13.0573,
+    "lng": 77.6496
+  },
+  "Kothanur": {
+    "lat": 13.0573,
+    "lng": 77.6496
+  },
+  "Kudlu": {
+    "lat": 12.8893,
+    "lng": 77.6468
+  },
+  "Kudlu Gate": {
+    "lat": 12.8893,
+    "lng": 77.6468
+  },
+  "Kumaraswami Layout": {
+    "lat": 12.9051,
+    "lng": 77.5651
+  },
+  "Kumaraswamy Layout": {
+    "lat": 12.9051,
+    "lng": 77.5651
+  },
+  "Kundalahalli": {
+    "lat": 12.9678,
+    "lng": 77.7127
+  },
+  "LB Shastri Nagar": {
+    "lat": 12.9612,
+    "lng": 77.6712
+  },
+  "Laggere": {
+    "lat": 13.0212,
+    "lng": 77.5251
+  },
+  "Lakshminarayana Pura": {
+    "lat": 12.9982,
+    "lng": 77.5582
+  },
+  "Lingadheeranahalli": {
+    "lat": 12.8912,
+    "lng": 77.5112
+  },
+  "Magadi Road": {
+    "lat": 12.9751,
+    "lng": 77.5451
+  },
+  "Mahadevpura": {
+    "lat": 12.9881,
+    "lng": 77.697
+  },
+  "Mahalakshmi Layout": {
+    "lat": 13.0151,
+    "lng": 77.5482
+  },
+  "Mallasandra": {
+    "lat": 13.0382,
+    "lng": 77.5012
+  },
+  "Malleshpalya": {
+    "lat": 12.9778,
+    "lng": 77.6784
+  },
+  "Malleshwaram": {
+    "lat": 13.0031,
+    "lng": 77.5643
+  },
+  "Marathahalli": {
+    "lat": 12.9591,
+    "lng": 77.6974
+  },
+  "Margondanahalli": {
+    "lat": 13.0451,
+    "lng": 77.6982
+  },
+  "Marsur": {
+    "lat": 12.7582,
+    "lng": 77.7121
+  },
+  "Mico Layout": {
+    "lat": 12.9151,
+    "lng": 77.6051
+  },
+  "Munnekollal": {
+    "lat": 12.9501,
+    "lng": 77.7051
+  },
+  "Murugeshpalya": {
+    "lat": 12.9567,
+    "lng": 77.6582
+  },
+  "Mysore Road": {
+    "lat": 12.9382,
+    "lng": 77.5182
+  },
+  "NGR Layout": {
+    "lat": 12.8951,
+    "lng": 77.6282
+  },
+  "NRI Layout": {
+    "lat": 13.0251,
+    "lng": 77.6812
+  },
+  "Nagappa Reddy Layout": {
+    "lat": 12.9912,
+    "lng": 77.6782
+  },
+  "Nagarbhavi": {
+    "lat": 12.9612,
+    "lng": 77.5112
+  },
+  "Nagasandra": {
+    "lat": 13.0512,
+    "lng": 77.4982
+  },
+  "Nagavara": {
+    "lat": 13.0451,
+    "lng": 77.6251
+  },
+  "Nagavarapalya": {
+    "lat": 12.9912,
+    "lng": 77.6682
+  },
+  "Narayanapura": {
+    "lat": 13.0482,
+    "lng": 77.6512
+  },
+  "Neeladri Nagar": {
+    "lat": 12.8551,
+    "lng": 77.6612
+  },
+  "Nehru Nagar": {
+    "lat": 13.0151,
+    "lng": 77.5851
+  },
+  "OMBR Layout": {
+    "lat": 13.0082,
+    "lng": 77.6512
+  },
+  "Old Airport Road": {
+    "lat": 12.96,
+    "lng": 77.66
+  },
+  "Old Madras Road": {
+    "lat": 12.995,
+    "lng": 77.67
+  },
+  "Padmanabhanagar": {
+    "lat": 12.9182,
+    "lng": 77.5582
+  },
+  "Pai Layout": {
+    "lat": 12.9951,
+    "lng": 77.6751
+  },
+  "Panathur": {
+    "lat": 12.9348,
+    "lng": 77.7051
+  },
+  "Parappana Agrahara": {
+    "lat": 12.8782,
+    "lng": 77.6512
+  },
+  "Pattandur Agrahara": {
+    "lat": 12.9832,
+    "lng": 77.7441
+  },
+  "Poorna Pragna Layout": {
+    "lat": 12.9112,
+    "lng": 77.5382
+  },
+  "Prithvi Layout": {
+    "lat": 12.9712,
+    "lng": 77.7282
+  },
+  "R.T. Nagar": {
+    "lat": 13.0247,
+    "lng": 77.5948
+  },
+  "Rachenahalli": {
+    "lat": 13.0551,
+    "lng": 77.6212
+  },
+  "Raja Rajeshwari Nagar": {
+    "lat": 12.9272,
+    "lng": 77.5154
+  },
+  "Rajaji Nagar": {
+    "lat": 12.9901,
+    "lng": 77.5525
+  },
+  "Rajiv Nagar": {
+    "lat": 13.0312,
+    "lng": 77.6412
+  },
+  "Ramagondanahalli": {
+    "lat": 12.9571,
+    "lng": 77.7382
+  },
+  "Ramamurthy Nagar": {
+    "lat": 13.0163,
+    "lng": 77.6784
+  },
+  "Rayasandra": {
+    "lat": 12.8612,
+    "lng": 77.6782
+  },
+  "Sadashiva Nagar": {
+    "lat": 13.0068,
+    "lng": 77.5813
+  },
+  "Sahakara Nagar": {
+    "lat": 13.0623,
+    "lng": 77.5907
+  },
+  "Sanjay nagar": {
+    "lat": 13.0351,
+    "lng": 77.5751
+  },
+  "Sarakki Nagar": {
+    "lat": 12.9082,
+    "lng": 77.5782
+  },
+  "Sarjapur": {
+    "lat": 12.86,
+    "lng": 77.785
+  },
+  "Sarjapur  Road": {
+    "lat": 12.9237,
+    "lng": 77.68
+  },
+  "Sarjapur Road": {
+    "lat": 12.9237,
+    "lng": 77.68
+  },
+  "Sarjapura - Attibele Road": {
+    "lat": 12.8251,
+    "lng": 77.7782
+  },
+  "Sector 2 HSR Layout": {
+    "lat": 12.9101,
+    "lng": 77.6482
+  },
+  "Sector 7 HSR Layout": {
+    "lat": 12.9082,
+    "lng": 77.6382
+  },
+  "Seegehalli": {
+    "lat": 13.0135,
+    "lng": 77.7451
+  },
+  "Seshadripuram": {
+    "lat": 12.9915,
+    "lng": 77.5752
+  },
+  "Shampura": {
+    "lat": 13.0251,
+    "lng": 77.6082
+  },
+  "Shivaji Nagar": {
+    "lat": 12.9851,
+    "lng": 77.6051
+  },
+  "Singasandra": {
+    "lat": 12.8804,
+    "lng": 77.6508
+  },
+  "Somasundara Palya": {
+    "lat": 12.9051,
+    "lng": 77.6512
+  },
+  "Sompura": {
+    "lat": 12.8251,
+    "lng": 77.7412
+  },
+  "Sonnenahalli": {
+    "lat": 12.9851,
+    "lng": 77.7212
+  },
+  "Subramanyapura": {
+    "lat": 12.8982,
+    "lng": 77.5382
+  },
+  "Sultan Palaya": {
+    "lat": 13.0212,
+    "lng": 77.5982
+  },
+  "TC Palaya": {
+    "lat": 13.0212,
+    "lng": 77.7012
+  },
+  "Talaghattapura": {
+    "lat": 12.8651,
+    "lng": 77.5251
+  },
+  "Thanisandra": {
+    "lat": 13.0547,
+    "lng": 77.6322
+  },
+  "Thigalarapalya": {
+    "lat": 13.0151,
+    "lng": 77.4982
+  },
+  "Thubarahalli": {
+    "lat": 12.9542,
+    "lng": 77.7214
+  },
+  "Tindlu": {
+    "lat": 13.0782,
+    "lng": 77.5682
+  },
+  "Tumkur Road": {
+    "lat": 13.0412,
+    "lng": 77.5182
+  },
+  "Ulsoor": {
+    "lat": 12.9817,
+    "lng": 77.6286
+  },
+  "Uttarahalli": {
+    "lat": 12.9056,
+    "lng": 77.5386
+  },
+  "Varthur": {
+    "lat": 12.9398,
+    "lng": 77.7471
+  },
+  "Varthur Road": {
+    "lat": 12.945,
+    "lng": 77.735
+  },
+  "Vasanthapura": {
+    "lat": 12.8982,
+    "lng": 77.5451
+  },
+  "Vidyaranyapura": {
+    "lat": 13.0789,
+    "lng": 77.5583
+  },
+  "Vijayanagar": {
+    "lat": 12.9712,
+    "lng": 77.5382
+  },
+  "Vishveshwarya Layout": {
+    "lat": 12.9551,
+    "lng": 77.4812
+  },
+  "Vishwapriya Nagar": {
+    "lat": 12.8812,
+    "lng": 77.6251
+  },
+  "Vittasandra": {
+    "lat": 12.8512,
+    "lng": 77.6851
+  },
+  "Whitefield": {
+    "lat": 12.9698,
+    "lng": 77.75
+  },
+  "Yelachenahalli": {
+    "lat": 12.8982,
+    "lng": 77.5712
+  },
+  "Yelahanka": {
+    "lat": 13.1007,
+    "lng": 77.5963
+  },
+  "Yelahanka New Town": {
+    "lat": 13.1112,
+    "lng": 77.5851
+  },
+  "Yelenahalli": {
+    "lat": 12.8651,
+    "lng": 77.6112
+  },
+  "Yeshwanthpur": {
+    "lat": 13.0232,
+    "lng": 77.5497
+  },
+  "Other": {
+    "lat": 12.9716,
+    "lng": 77.5946
+  }
+}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Free Account — HomeValue AI</title>
+  <meta name="description" content="Create a free HomeValue AI account to save and track your property valuations across India and export institutional PDF certificates.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-page-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2.5rem 1.5rem;
+      background: radial-gradient(circle at 50% 20%, rgba(197, 168, 128, 0.08) 0%, transparent 60%), var(--bg-primary);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2.25rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .auth-card-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .auth-brand-logo {
+      margin-bottom: 0.75rem;
+    }
+    .auth-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+    .auth-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .pwd-wrapper {
+      position: relative;
+    }
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .pwd-toggle-btn:hover {
+      color: var(--text-primary);
+    }
+    .auth-alert {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .auth-alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .auth-alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .auth-footer-links {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .auth-footer-links a {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+    .auth-back-link {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .auth-back-link:hover {
+      color: var(--text-primary);
+    }
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page-container">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <a href="/" title="HomeValue AI Home">
+          <img src="assets/logo.svg" alt="HomeValue AI Logo" class="auth-brand-logo" width="44" height="44">
+        </a>
+        <h1 class="auth-title">Create Free Account</h1>
+        <p class="auth-subtitle">Save, track, and export your property appraisals across India</p>
+      </div>
+
+      <div id="authAlert" class="auth-alert auth-alert-danger hidden">
+        <i data-lucide="alert-circle"></i>
+        <span id="authAlertText">Error message</span>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <div class="form-group mb-3">
+          <label for="signupName" class="form-label">Full Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="signupName"
+            name="full_name"
+            class="form-control"
+            placeholder="e.g. John Doe"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="signupEmail" class="form-label">Email Address <span class="required">*</span></label>
+          <input
+            type="email"
+            id="signupEmail"
+            name="email"
+            class="form-control"
+            placeholder="name@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="signupPassword" class="form-label">Password <span class="required">*</span></label>
+          <div class="pwd-wrapper">
+            <input
+              type="password"
+              id="signupPassword"
+              name="password"
+              class="form-control"
+              placeholder="Minimum 6 characters"
+              autocomplete="new-password"
+              required
+            >
+            <button type="button" class="pwd-toggle-btn" id="togglePasswordBtn1" aria-label="Toggle password visibility">
+              <i data-lucide="eye" id="pwdEyeIcon1"></i>
+            </button>
+          </div>
+          <div class="field-hint">Must be at least 6 characters long</div>
+        </div>
+
+        <div class="form-group mb-4">
+          <label for="signupConfirmPassword" class="form-label">Confirm Password <span class="required">*</span></label>
+          <div class="pwd-wrapper">
+            <input
+              type="password"
+              id="signupConfirmPassword"
+              name="confirm_password"
+              class="form-control"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            >
+            <button type="button" class="pwd-toggle-btn" id="togglePasswordBtn2" aria-label="Toggle confirm password visibility">
+              <i data-lucide="eye" id="pwdEyeIcon2"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block btn-lg" id="signupSubmitBtn">
+          <span class="btn-spinner hidden" id="signupSpinner"></span>
+          <i data-lucide="user-plus" id="signupIcon"></i>
+          <span id="signupBtnText">Create Account</span>
+        </button>
+      </form>
+
+      <div class="auth-footer-links">
+        Already have an account? <a href="/login">Sign In</a>
+      </div>
+    </div>
+
+    <a href="/" class="auth-back-link">
+      <i data-lucide="arrow-left"></i> Back to HomeValue AI
+    </a>
+  </div>
+
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+
+    // Toggle Password Visibility
+    function setupToggle(inputId, btnId, iconId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const icon = document.getElementById(iconId);
+      btn.addEventListener("click", () => {
+        const isPwd = input.type === "password";
+        input.type = isPwd ? "text" : "password";
+        icon.setAttribute("data-lucide", isPwd ? "eye-off" : "eye");
+        if (window.lucide) window.lucide.createIcons();
+      });
+    }
+    setupToggle("signupPassword", "togglePasswordBtn1", "pwdEyeIcon1");
+    setupToggle("signupConfirmPassword", "togglePasswordBtn2", "pwdEyeIcon2");
+
+    // Alert helper
+    const alertBox = document.getElementById("authAlert");
+    const alertText = document.getElementById("authAlertText");
+    function showAlert(msg, isSuccess = false) {
+      alertBox.classList.remove("hidden");
+      alertBox.className = isSuccess ? "auth-alert auth-alert-success" : "auth-alert auth-alert-danger";
+      alertText.textContent = msg;
+    }
+    function hideAlert() {
+      alertBox.classList.add("hidden");
+    }
+
+    // Form Submission
+    const form = document.getElementById("signupForm");
+    const submitBtn = document.getElementById("signupSubmitBtn");
+    const spinner = document.getElementById("signupSpinner");
+    const signupIcon = document.getElementById("signupIcon");
+    const btnText = document.getElementById("signupBtnText");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      const full_name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
+      const confirm_password = document.getElementById("signupConfirmPassword").value;
+
+      if (!full_name || full_name.length < 2) {
+        showAlert("Please enter your full name (at least 2 characters).");
+        return;
+      }
+      if (!email || !email.includes("@")) {
+        showAlert("Please enter a valid email address.");
+        return;
+      }
+      if (!password || password.length < 6) {
+        showAlert("Password must be at least 6 characters long.");
+        return;
+      }
+      if (password !== confirm_password) {
+        showAlert("Passwords do not match. Please ensure both passwords match.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      spinner.classList.remove("hidden");
+      signupIcon.classList.add("hidden");
+      btnText.textContent = "Creating account...";
+
+      try {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ full_name, email, password, confirm_password }),
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          const errMsg = (data.validation_errors && Object.values(data.validation_errors)[0]) || data.error || "Registration failed.";
+          showAlert(errMsg);
+          return;
+        }
+
+        showAlert(data.message || "Account created successfully! Redirecting to dashboard...", true);
+        if (data.token) {
+          localStorage.setItem("homevalue_token", data.token);
+        }
+        localStorage.setItem("homevalue_user", JSON.stringify(data.user));
+
+        setTimeout(() => {
+          window.location.href = "/dashboard";
+        }, 700);
+      } catch (err) {
+        showAlert("Network error: Unable to contact server. Please verify your connection.");
+      } finally {
+        submitBtn.disabled = false;
+        spinner.classList.add("hidden");
+        signupIcon.classList.remove("hidden");
+        btnText.textContent = "Create Account";
+      }
+    });
+  </script>
+</body>
+</html>

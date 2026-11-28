@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — HomeValue AI Real Estate Valuation</title>
+  <meta name="description" content="Sign in to your HomeValue AI account to view your saved property appraisals, historical trends, and private valuation certificates.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-page-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      background: radial-gradient(circle at 50% 20%, rgba(197, 168, 128, 0.08) 0%, transparent 60%), var(--bg-primary);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2.25rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .auth-card-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .auth-brand-logo {
+      margin-bottom: 0.75rem;
+    }
+    .auth-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+    .auth-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .pwd-wrapper {
+      position: relative;
+    }
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .pwd-toggle-btn:hover {
+      color: var(--text-primary);
+    }
+    .auth-alert {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .auth-alert-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .auth-alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .auth-footer-links {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .auth-footer-links a {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+    .auth-back-link {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .auth-back-link:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page-container">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <a href="/" title="HomeValue AI Home">
+          <img src="assets/logo.svg" alt="HomeValue AI Logo" class="auth-brand-logo" width="44" height="44">
+        </a>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to your HomeValue AI valuation account</p>
+      </div>
+
+      <div id="authAlert" class="auth-alert auth-alert-danger hidden">
+        <i data-lucide="alert-circle"></i>
+        <span id="authAlertText">Invalid credentials</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group mb-3">
+          <label for="loginEmail" class="form-label">Email Address <span class="required">*</span></label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            class="form-control"
+            placeholder="name@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group mb-3">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+            <label for="loginPassword" class="form-label mb-0">Password <span class="required">*</span></label>
+            <a href="#" id="forgotPasswordLink" style="font-size:0.78rem; color:var(--accent-gold);">Forgot password?</a>
+          </div>
+          <div class="pwd-wrapper">
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              class="form-control"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="pwd-toggle-btn" id="togglePasswordBtn" aria-label="Toggle password visibility">
+              <i data-lucide="eye" id="pwdEyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group mb-4" style="display:flex; align-items:center; justify-content:space-between;">
+          <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--text-secondary); cursor:pointer;">
+            <input type="checkbox" id="rememberMe" name="remember_me" style="accent-color:var(--accent-gold);">
+            Remember me on this device
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block btn-lg" id="loginSubmitBtn">
+          <span class="btn-spinner hidden" id="loginSpinner"></span>
+          <i data-lucide="log-in" id="loginIcon"></i>
+          <span id="loginBtnText">Sign In</span>
+        </button>
+      </form>
+
+      <div class="auth-footer-links">
+        Don't have an account? <a href="/signup">Create one free</a>
+      </div>
+    </div>
+
+    <a href="/" class="auth-back-link">
+      <i data-lucide="arrow-left"></i> Back to HomeValue AI
+    </a>
+  </div>
+
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+
+    // Toggle Password Visibility
+    const pwdInput = document.getElementById("loginPassword");
+    const toggleBtn = document.getElementById("togglePasswordBtn");
+    const pwdEyeIcon = document.getElementById("pwdEyeIcon");
+
+    toggleBtn.addEventListener("click", () => {
+      const isPwd = pwdInput.type === "password";
+      pwdInput.type = isPwd ? "text" : "password";
+      pwdEyeIcon.setAttribute("data-lucide", isPwd ? "eye-off" : "eye");
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    // Alert helper
+    const alertBox = document.getElementById("authAlert");
+    const alertText = document.getElementById("authAlertText");
+    function showAlert(msg, isSuccess = false) {
+      alertBox.classList.remove("hidden");
+      alertBox.className = isSuccess ? "auth-alert auth-alert-success" : "auth-alert auth-alert-danger";
+      alertText.textContent = msg;
+    }
+    function hideAlert() {
+      alertBox.classList.add("hidden");
+    }
+
+    // Forgot Password Link
+    document.getElementById("forgotPasswordLink").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        showAlert("Please enter your email address above to request a reset link.");
+        document.getElementById("loginEmail").focus();
+        return;
+      }
+      try {
+        const res = await fetch("/api/auth/forgot-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+        showAlert(data.message || "Password reset instructions dispatched.", true);
+      } catch (err) {
+        showAlert("Failed to contact auth service.");
+      }
+    });
+
+    // Form Submission
+    const form = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("loginSubmitBtn");
+    const spinner = document.getElementById("loginSpinner");
+    const loginIcon = document.getElementById("loginIcon");
+    const btnText = document.getElementById("loginBtnText");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = pwdInput.value;
+      const remember_me = document.getElementById("rememberMe").checked;
+
+      if (!email || !password) {
+        showAlert("Please enter both email address and password.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      spinner.classList.remove("hidden");
+      loginIcon.classList.add("hidden");
+      btnText.textContent = "Signing in...";
+
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, remember_me }),
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          showAlert(data.error || "Invalid email or password.");
+          return;
+        }
+
+        showAlert("Login successful! Redirecting to dashboard...", true);
+        if (data.token) {
+          localStorage.setItem("homevalue_token", data.token);
+        }
+        localStorage.setItem("homevalue_user", JSON.stringify(data.user));
+
+        setTimeout(() => {
+          const redirectUrl = new URLSearchParams(window.location.search).get("redirect") || "/dashboard";
+          window.location.href = redirectUrl;
+        }, 600);
+      } catch (err) {
+        showAlert("Network error: Unable to contact server. Please verify your connection.");
+      } finally {
+        submitBtn.disabled = false;
+        spinner.classList.add("hidden");
+        loginIcon.classList.remove("hidden");
+        btnText.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

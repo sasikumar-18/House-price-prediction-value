@@ -1,7 +1,7 @@
 {
   "model_name": "Ridge Regression (L2 Regularized)",
   "model_version": "1.0.0",
-  "trained_at": "2026-10-18T16:40:09.969710",
+  "trained_at": "2026-11-28T15:01:17.839567",
   "framework": "Scikit-Learn",
   "selection_rationale": "Ridge Regression achieved higher test R2 (77.42% vs 75.81%), lower MAE (18.60 vs 18.81 Lakhs), and offers fast, deterministic inference.",
   "dataset": {
@@ -23,6 +23,8 @@
   },
   "selected_metrics": {
     "r2_score": 0.7742,
+    "test_r2_score": 0.7742,
+    "test_r2_percentage": 77.42,
     "mae_lakhs": 18.6,
     "mae_rupees": 1860366,
     "rmse_lakhs": 33.4,
@@ -33,6 +35,7 @@
     "ridge_regression": {
       "name": "Ridge Regression (alpha=1.0)",
       "r2_score": 0.7742,
+      "test_r2_score": 0.7742,
       "mae_lakhs": 18.6,
       "rmse_lakhs": 33.4,
       "accuracy_percentage": 77.42
@@ -40,6 +43,7 @@
     "random_forest": {
       "name": "Random Forest Regressor (n_estimators=100, max_depth=15)",
       "r2_score": 0.7581,
+      "test_r2_score": 0.7581,
       "mae_lakhs": 18.81,
       "rmse_lakhs": 34.57,
       "accuracy_percentage": 75.81
