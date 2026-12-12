@@ -2,16 +2,16 @@
 Live end-to-end verification script for HomeValue AI Authentication & Multi-Tenancy.
 """
 
+import io
 import sys
 import os
-import json
 import requests
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from database import get_db_connection
 
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
+if isinstance(sys.stdout, io.TextIOWrapper):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_URL = "http://127.0.0.1:5000"
 

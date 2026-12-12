@@ -361,8 +361,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function escapeHtml(str) {
-    if (!str) return "";
-    return str
+    if (str === null || str === undefined) return "";
+    return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -686,14 +686,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 <td><strong style="color:var(--accent-gold);">₹${Number(r.predicted_price_lakhs).toFixed(2)} L</strong></td>
                 <td>₹${Number(r.price_per_sqft).toLocaleString("en-IN")}</td>
                 <td>
-                  <a href="/api/history/${r.id}/pdf" target="_blank" class="btn btn-xs btn-gold" title="Download Official PDF Certificate">
+                  <button type="button" class="btn btn-xs btn-gold dash-pdf-btn" data-id="${r.id}" data-location="${escapeHtml(r.location)}" title="Download Official PDF Certificate">
                     <i data-lucide="file-down"></i> PDF
-                  </a>
+                  </button>
                 </td>
               </tr>
             `;
           })
           .join("");
+
+        elements.dashRecentTableBody.querySelectorAll(".dash-pdf-btn").forEach((btn) => {
+          btn.addEventListener("click", () => downloadHistoryPdf(btn.dataset.id, btn.dataset.location));
+        });
 
         if (window.lucide) window.lucide.createIcons();
       }
@@ -2728,6 +2732,37 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  async function downloadHistoryPdf(recordId, locName = "Property") {
+    try {
+      showToast("Compiling official PDF Valuation Certificate...", "info");
+      const res = await fetch(`/api/history/${recordId}/pdf`, {
+        headers: getAuthHeaders(),
+      });
+      if (!res.ok) {
+        let errMsg = "Failed to download PDF certificate";
+        try {
+          const errData = await res.json();
+          if (errData.error) errMsg = errData.error;
+        } catch (_) {}
+        throw new Error(errMsg);
+      }
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeLoc = String(locName || "Property").replace(/[^A-Za-z0-9_-]+/g, "_");
+      a.download = `HomeValue_Valuation_Report_${safeLoc}_${recordId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      showToast("PDF valuation certificate downloaded!", "success");
+    } catch (err) {
+      console.error("History PDF download failed:", err);
+      showToast(err.message || "PDF download failed", "error");
+    }
+  }
+
   function renderHistoryTable(records) {
     const tbody = elements.historyTableBody;
     tbody.innerHTML = "";
@@ -2748,14 +2783,15 @@ document.addEventListener("DOMContentLoaded", () => {
         minute: "2-digit",
       });
 
+      const isLand = r.property_type === "land";
       tr.innerHTML = `
         <td>${formattedDate}</td>
         <td class="table-location">${escapeHtml(r.location)}</td>
         <td>${Number(r.total_sqft).toLocaleString("en-IN")} sq ft</td>
-        <td>${r.bhk} BHK</td>
-        <td>${r.bath} Bath</td>
-        <td class="table-price">₹${r.predicted_price_lakhs.toFixed(2)} L</td>
-        <td class="table-pps">₹${Number(r.price_per_sqft).toLocaleString("en-IN")}</td>
+        <td>${isLand ? "Plot / Site" : `${r.bhk} BHK`}</td>
+        <td>${isLand ? "—" : `${r.bath} Bath`}</td>
+        <td class="table-price">₹${Number(r.predicted_price_lakhs || 0).toFixed(2)} L</td>
+        <td class="table-pps">₹${Number(r.price_per_sqft || 0).toLocaleString("en-IN")}</td>
         <td>
           <div class="table-actions">
             <button class="btn-table-action pdf-btn" data-id="${r.id}" title="Download Official PDF Certificate">
@@ -2774,9 +2810,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Download PDF certificate button
       const pdfBtn = tr.querySelector(".pdf-btn");
       if (pdfBtn) {
-        pdfBtn.addEventListener("click", () => {
-          window.open(`/api/history/${r.id}/pdf`, "_blank");
-        });
+        pdfBtn.addEventListener("click", () => downloadHistoryPdf(r.id, r.location));
       }
 
       // View details button
@@ -2884,12 +2918,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Export Filtered CSV
   if (elements.exportHistoryBtn) {
-    elements.exportHistoryBtn.addEventListener("click", () => {
-      const params = getHistoryQueryParams(1);
-      params.delete("page");
-      params.delete("limit");
-      window.location.href = `/api/history/export?${params.toString()}`;
-      showToast("Exporting filtered prediction log to CSV...", "info");
+    elements.exportHistoryBtn.addEventListener("click", async () => {
+      try {
+        const params = getHistoryQueryParams(1);
+        params.delete("page");
+        params.delete("limit");
+        showToast("Exporting filtered prediction log to CSV...", "info");
+        const res = await fetch(`/api/history/export?${params.toString()}`, {
+          headers: getAuthHeaders(),
+        });
+        if (!res.ok) {
+          let errMsg = "CSV export failed";
+          try {
+            const errData = await res.json();
+            if (errData.error) errMsg = errData.error;
+          } catch (_) {}
+          throw new Error(errMsg);
+        }
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "homevalue_ai_my_predictions.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        showToast("Prediction history CSV exported!", "success");
+      } catch (err) {
+        console.error("CSV export error:", err);
+        showToast(err.message || "Failed to export CSV", "error");
+      }
     });
   }
 
@@ -2954,16 +3013,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // Details Modal
   function openDetailsModal(record) {
     elements.detailsTimestamp.textContent = `Recorded on ${new Date(record.timestamp).toLocaleString("en-IN")}`;
+    const isLand = record.property_type === "land";
 
     elements.detailsBody.innerHTML = `
       <div class="result-price-box" style="margin-bottom: 1.5rem;">
         <div class="price-primary">
           <span class="rupee-symbol">₹</span>
-          <span class="price-digits">${record.predicted_price_lakhs.toFixed(2)}</span>
+          <span class="price-digits">${Number(record.predicted_price_lakhs || 0).toFixed(2)}</span>
           <span class="price-suffix">Lakhs</span>
         </div>
-        <div class="price-secondary">₹${Number(record.predicted_price_rupees).toLocaleString("en-IN")}</div>
-        <div class="price-metric-badge">₹${Number(record.price_per_sqft).toLocaleString("en-IN")} / sq ft</div>
+        <div class="price-secondary">₹${Number(record.predicted_price_rupees || 0).toLocaleString("en-IN")}</div>
+        <div class="price-metric-badge">₹${Number(record.price_per_sqft || 0).toLocaleString("en-IN")} / sq ft</div>
       </div>
       <div class="property-summary-specs mb-4">
         <div class="summary-spec">
@@ -2976,11 +3036,11 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="summary-spec">
           <span class="spec-label">Bedrooms</span>
-          <span class="spec-value">${record.bhk} BHK</span>
+          <span class="spec-value">${isLand ? "Plot / Site" : `${record.bhk} BHK`}</span>
         </div>
         <div class="summary-spec">
           <span class="spec-label">Bathrooms</span>
-          <span class="spec-value">${record.bath} Bath</span>
+          <span class="spec-value">${isLand ? "N/A (Land)" : `${record.bath} Bath`}</span>
         </div>
       </div>
       <div class="model-metadata-card">
@@ -2998,11 +3058,16 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
       <div style="margin-top:1.25rem; display:flex; justify-content:flex-end;">
-        <a href="/api/history/${record.id}/pdf" target="_blank" class="btn btn-gold btn-sm" style="text-decoration:none;">
+        <button type="button" id="detailsModalPdfBtn" class="btn btn-gold btn-sm">
           <i data-lucide="file-down"></i> Download Official PDF Report
-        </a>
+        </button>
       </div>
     `;
+
+    const detailsPdfBtn = elements.detailsBody.querySelector("#detailsModalPdfBtn");
+    if (detailsPdfBtn) {
+      detailsPdfBtn.addEventListener("click", () => downloadHistoryPdf(record.id, record.location));
+    }
 
     elements.detailsModal.classList.remove("hidden");
     if (window.lucide) window.lucide.createIcons();
@@ -3022,16 +3087,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") {
       closeConfirmModal();
       closeDetailsModal();
+      closeAuthModal();
     }
   });
 
-  [elements.confirmModal, elements.detailsModal].forEach((modal) => {
+  [elements.confirmModal, elements.detailsModal, elements.authModal].forEach((modal) => {
     if (!modal) return;
     modal.addEventListener("click", (e) => {
       if (e.target === modal) {
         closeConfirmModal();
         closeDetailsModal();
-        }
+        closeAuthModal();
+      }
     });
   });
 

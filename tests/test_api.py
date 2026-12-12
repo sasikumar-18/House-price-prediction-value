@@ -309,6 +309,14 @@ def test_history_filtering_sorting_and_locations(client):
     if len(records) >= 2:
         assert records[0]["total_sqft"] >= records[1]["total_sqft"]
 
+    # Pagination via ?page=2&limit=1
+    p1_resp = client.get("/api/history?page=1&limit=1&sort_by=total_sqft&sort_order=desc")
+    p2_resp = client.get("/api/history?page=2&limit=1&sort_by=total_sqft&sort_order=desc")
+    assert p1_resp.status_code == 200 and p2_resp.status_code == 200
+    p1_data, p2_data = p1_resp.get_json(), p2_resp.get_json()
+    assert p1_data["page"] == 1 and p2_data["page"] == 2
+    assert p1_data["history"][0]["id"] != p2_data["history"][0]["id"]
+
 
 def test_map_config_endpoint(client):
     """Verify GET /api/map/config returns map providers, satellite metadata, and center."""

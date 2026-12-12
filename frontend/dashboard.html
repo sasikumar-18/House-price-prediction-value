@@ -443,9 +443,9 @@
               <td><strong style="color:var(--accent-gold);">₹${Number(r.predicted_price_lakhs).toFixed(2)} L</strong></td>
               <td>
                 <div class="table-actions">
-                  <a href="/api/history/${r.id}/pdf" target="_blank" class="btn-table-action pdf-btn" title="Download Official PDF Certificate">
+                  <button type="button" class="btn-table-action pdf-btn dash-pdf-btn" data-id="${r.id}" data-location="${escapeHtml(r.location)}" title="Download Official PDF Certificate">
                     <i data-lucide="file-down"></i>
-                  </a>
+                  </button>
                   <a href="/#history" class="btn-table-action view-btn" title="View Full History">
                     <i data-lucide="arrow-up-right"></i>
                   </a>
@@ -454,6 +454,30 @@
             </tr>
           `;
         }).join("");
+
+        tbody.querySelectorAll(".dash-pdf-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.id;
+            const loc = btn.dataset.location || "Property";
+            try {
+              const token = localStorage.getItem("homevalue_token");
+              const headers = token ? { "Authorization": `Bearer ${token}` } : {};
+              const pdfRes = await fetch(`/api/history/${id}/pdf`, { headers });
+              if (!pdfRes.ok) throw new Error("Failed to download PDF");
+              const blob = await pdfRes.blob();
+              const url = window.URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `HomeValue_Valuation_Report_${loc.replace(/[^A-Za-z0-9_-]+/g, "_")}_${id}.pdf`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              window.URL.revokeObjectURL(url);
+            } catch (err) {
+              alert("Unable to download PDF certificate. Please try again.");
+            }
+          });
+        });
 
         if (window.lucide) window.lucide.createIcons();
       } catch (err) {

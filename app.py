@@ -639,8 +639,9 @@ def create_app(config_class=Config):
 
         try:
             pdf_bytes = pdf_report_service.generate_valuation_pdf(val_result)
-            loc_name = val_result.get("property_details", {}).get("location", "Property")
-            safe_filename = f"HomeValue_Valuation_Report_{loc_name.replace(' ', '_')}.pdf"
+            loc_name = str(val_result.get("property_details", {}).get("location", "Property"))
+            clean_loc = re.sub(r"[^A-Za-z0-9_-]+", "_", loc_name).strip("_") or "Property"
+            safe_filename = f"HomeValue_Valuation_Report_{clean_loc}.pdf"
             return Response(
                 pdf_bytes,
                 mimetype="application/pdf",
@@ -685,8 +686,10 @@ def create_app(config_class=Config):
         date_to = request.args.get("date_to", type=str)
         sort_by = request.args.get("sort_by", default="timestamp", type=str)
         sort_order = request.args.get("sort_order", default="desc", type=str)
-        limit = min(request.args.get("limit", default=20, type=int), 500)
-        offset = max(request.args.get("offset", default=0, type=int), 0)
+        limit = max(1, min(request.args.get("limit", default=20, type=int), 500))
+        page = max(request.args.get("page", default=1, type=int), 1)
+        raw_offset = request.args.get("offset", type=int)
+        offset = max(raw_offset, 0) if raw_offset is not None else (page - 1) * limit
 
         records = get_history(
             user_id=user_id,
@@ -907,8 +910,9 @@ def create_app(config_class=Config):
 
         try:
             pdf_bytes = pdf_report_service.generate_valuation_pdf(val_result)
-            loc_name = record["location"]
-            safe_filename = f"HomeValue_Valuation_Report_{loc_name.replace(' ', '_')}_{record_id}.pdf"
+            loc_name = str(record["location"])
+            clean_loc = re.sub(r"[^A-Za-z0-9_-]+", "_", loc_name).strip("_") or "Property"
+            safe_filename = f"HomeValue_Valuation_Report_{clean_loc}_{record_id}.pdf"
             return Response(
                 pdf_bytes,
                 mimetype="application/pdf",

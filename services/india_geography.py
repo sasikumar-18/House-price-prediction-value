@@ -303,6 +303,7 @@ def lookup_pin_code(pin_str: str) -> Optional[Dict[str, Any]]:
         return {
             "pin": pin,
             "city": c["city"],
+            "district": c["city"],
             "state": c["state"],
             "display_name": f"PIN {pin}, {c['city']}, {c['state']}",
             "region_name": f"{c['city']}, {c['state']}",
@@ -320,6 +321,7 @@ def lookup_pin_code(pin_str: str) -> Optional[Dict[str, Any]]:
         return {
             "pin": pin,
             "city": c["city"],
+            "district": c["city"],
             "state": c["state"],
             "display_name": f"PIN {pin}, {c['city']}, {c['state']}",
             "region_name": f"{c['city']}, {c['state']}",
@@ -347,6 +349,7 @@ def lookup_pin_code(pin_str: str) -> Optional[Dict[str, Any]]:
     return {
         "pin": pin,
         "city": f"Postal Circle {first_digit}xxxxx",
+        "district": f"Postal Circle {first_digit}xxxxx",
         "state": z_state,
         "display_name": f"PIN {pin}, {z_name}, India",
         "region_name": f"{z_name} ({z_state})",

@@ -56,7 +56,7 @@ class MapService:
             try:
                 with open(coords_path, "r", encoding="utf-8") as f:
                     self._coordinates_cache = json.load(f)
-                return self._coordinates_cache
+                return self._coordinates_cache or {}
             except Exception as e:
                 logger.error(f"Failed to load coordinates file: {e}")
 
@@ -71,7 +71,6 @@ class MapService:
             "zero_key_mode": True,
             "active_provider": "google_maps" if has_google_key else "leaflet_osm",
             "google_maps_configured": has_google_key,
-            "google_maps_api_key": Config.GOOGLE_MAPS_API_KEY if has_google_key else "",
             "env_var_name": "GOOGLE_MAPS_API_KEY",
             "vite_var_name": "VITE_GOOGLE_MAPS_API_KEY",
             "instructions": {
@@ -143,7 +142,7 @@ class MapService:
                 df = pd.read_csv(csv_path)
 
                 # Clean and parse columns
-                for idx, row in df.iterrows():
+                for row_num, (_, row) in enumerate(df.iterrows()):
                     loc_raw = str(row.get("location", "")).strip()
                     if not loc_raw or loc_raw == "nan":
                         continue
@@ -201,11 +200,11 @@ class MapService:
                     pps = round((price * 100000.0) / sqft)
 
                     # Add slight jitter so multiple properties in same locality don't stack directly on single pixel
-                    jitter_lat = ((idx % 7) - 3) * 0.0018
-                    jitter_lng = (((idx * 3) % 7) - 3) * 0.0018
+                    jitter_lat = ((row_num % 7) - 3) * 0.0018
+                    jitter_lng = (((row_num * 3) % 7) - 3) * 0.0018
 
                     prop_item = {
-                        "id": f"bengaluru_{idx}",
+                        "id": f"bengaluru_{row_num}",
                         "city": "Bengaluru",
                         "locality": loc_raw,
                         "lat": round(coord["lat"] + jitter_lat, 6),
@@ -446,14 +445,16 @@ class MapService:
             else:
                 pin_info = lookup_pin_code(pin_code)
                 if pin_info:
+                    pin_district = pin_info.get("district") or pin_info.get("city") or pin_code
+                    pin_state = pin_info.get("state") or "India"
                     results.append({
-                        "display_name": f"{pin_code} - {pin_info['district']}, {pin_info['state']}, India",
-                        "locality": pin_info["district"],
-                        "city": pin_info["district"],
-                        "state": pin_info["state"],
+                        "display_name": f"{pin_code} - {pin_district}, {pin_state}, India",
+                        "locality": pin_district,
+                        "city": pin_info.get("city") or pin_district,
+                        "state": pin_state,
                         "lat": pin_info["lat"],
                         "lng": pin_info["lng"],
-                        "is_bengaluru": pin_info["state"].lower() == "karnataka",
+                        "is_bengaluru": bool(pin_info.get("is_bengaluru", pin_state.lower() == "karnataka")),
                         "is_model_supported": True,
                         "source": "India Post PIN Postal Directory",
                     })
@@ -734,7 +735,9 @@ class MapService:
 
                         el_lat = el.get("lat")
                         el_lon = el.get("lon")
-                        dist = haversine_distance_meters(lat, lng, el_lat, el_lon)
+                        if el_lat is None or el_lon is None:
+                            continue
+                        dist = haversine_distance_meters(lat, lng, float(el_lat), float(el_lon))
 
                         # Determine primary category
                         cat_label = "Amenity"
